@@ -24,3 +24,12 @@ When the texts change in a way users must agree to again, bump `LEGAL_VERSION` i
 - Style: `css/site.css` (one file), `js/site.js` (reveal on scroll, nothing else), font `fonts/archivo-var.woff2`. No cookies, no trackers, no third party requests.
 - Images in `assets/` are made from the app screens by `scripts/site-assets.mjs` in the app repo (status bar cropped, personal data checked); `assets/img-index.json` lists their sizes. Only claim in the copy what the app does today; unbuilt features are labelled "In development".
 - Everything in this repo is public: keep private notes out of it.
+
+## Demo video (optional)
+
+The landing page has a slot for a demo video. With no files in `assets/video/` nothing about video is shown. Add files and run `node scripts/build-site.mjs`:
+
+- `assets/video/hero-loop.mp4` (and `hero-loop.webm`): a silent loop of 6 to 12 seconds, vertical like a phone screen (540x1170), under about 1.5 MB. It plays in the hero phone while it is on screen, and never with reduced motion (the screenshot stays as the poster).
+- `assets/video/hero.mp4` (and `hero.webm`): the full demo. A "Watch the demo" button next to the store badges opens it in a dialog with controls and sound. Optional captions: `assets/video/hero.en.vtt`, `assets/video/hero.sr.vtt`.
+
+Videos are served from this site, never from a third-party player, so the site keeps its no cookies, no trackers promise.

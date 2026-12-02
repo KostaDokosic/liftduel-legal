@@ -144,12 +144,6 @@
             "alt": "Exercise statistics with best sets and records."
           },
           {
-            "title": "Widgets on your home screen",
-            "text": "Streak, this week and this month, one glance away without opening the app.",
-            "screenshot": "streaks",
-            "alt": "Streak card showing days in a row, best streak and points."
-          },
-          {
             "title": "Apple Health",
             "text": "On iPhone, LiftDuels can save finished workouts and duels, and your body weight, to Apple Health, and read your weigh-ins into the weight history. Every switch is off until you turn it on."
           },
@@ -392,13 +386,19 @@
         "subhead": "LiftDuels is a workout log where friends challenge each other to the same workout. We offer a free 30 day pilot at your gym, or at the locations you choose.",
         "cta": {
           "label": "Book a 15 minute call",
-          "href": "mailto:support@liftduels.app?subject=LiftDuels%20gym%20pilot"
+          "href": "mailto:support@liftduels.app?subject=LiftDuels%20gym%20pilot&body=Gym name:%0D%0ACity and number of locations:%0D%0AA good time for a 15 minute call:%0D%0A"
         },
         "proofLine": "Free pilot. Ends after 30 days if it does not work for you.",
         "image": {
           "screenshot": "active-duel",
           "alt": "LiftDuels duel screen with two members training the same workout."
-        }
+        },
+        "chips": [
+          "30 days of PRO for your members",
+          "A QR code and gym code per location",
+          "Duel of the week for your Instagram"
+        ],
+        "emailPrefix": "Prefer email?"
       },
       {
         "id": "what-works-now",
@@ -532,7 +532,7 @@
         "subhead": "Write to us and we will agree which locations join the pilot.",
         "cta": {
           "label": "Email support@liftduels.app",
-          "href": "mailto:support@liftduels.app?subject=LiftDuels%20gym%20pilot"
+          "href": "mailto:support@liftduels.app?subject=LiftDuels%20gym%20pilot&body=Gym name:%0D%0ACity and number of locations:%0D%0AA good time for a 15 minute call:%0D%0A"
         },
         "note": "LiftDuels is on the App Store for iOS. The Android app is coming soon.",
         "backLink": {

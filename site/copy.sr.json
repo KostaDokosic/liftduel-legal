@@ -144,12 +144,6 @@
             "alt": "Statistika vežbe sa najboljim serijama i rekordima."
           },
           {
-            "title": "Widgeti na početnom ekranu",
-            "text": "Streak, ova nedelja i ovaj mesec, na jedan pogled bez otvaranja aplikacije.",
-            "screenshot": "streaks",
-            "alt": "Kartica streaka sa brojem dana zaredom, najboljim nizom i poenima."
-          },
-          {
             "title": "Apple Health",
             "text": "Na iPhone-u LiftDuels može da upiše završene treninge i dvoboje i tvoju telesnu težinu u Apple Health i da pročita tvoja merenja u istoriju težine. Svaki prekidač je isključen dok ga ne uključiš."
           },
@@ -392,13 +386,19 @@
         "subhead": "LiftDuels je dnevnik treninga u kom prijatelji izazivaju jedni druge na isti trening. Nudimo besplatan pilot od 30 dana u vašoj teretani ili na lokacijama koje izaberete.",
         "cta": {
           "label": "Zakaži razgovor od 15 minuta",
-          "href": "mailto:support@liftduels.app?subject=LiftDuels%20pilot%20za%20teretanu"
+          "href": "mailto:support@liftduels.app?subject=LiftDuels%20pilot%20za%20teretanu&body=Naziv teretane:%0D%0AGrad i broj lokacija:%0D%0AKad vam odgovara razgovor od 15 minuta:%0D%0A"
         },
         "proofLine": "Besplatan pilot. Završava se posle 30 dana ako ne daje rezultat.",
         "image": {
           "screenshot": "active-duel",
           "alt": "Ekran dvoboja u LiftDuels sa dva člana koji rade isti trening."
-        }
+        },
+        "chips": [
+          "30 dana PRO-a za vaše članove",
+          "QR kod i kod teretane po lokaciji",
+          "Dvoboj nedelje za vaš Instagram"
+        ],
+        "emailPrefix": "Radije mejlom?"
       },
       {
         "id": "what-works-now",
@@ -532,7 +532,7 @@
         "subhead": "Pišite nam pa dogovaramo koje lokacije ulaze u pilot.",
         "cta": {
           "label": "Piši na support@liftduels.app",
-          "href": "mailto:support@liftduels.app?subject=LiftDuels%20pilot%20za%20teretanu"
+          "href": "mailto:support@liftduels.app?subject=LiftDuels%20pilot%20za%20teretanu&body=Naziv teretane:%0D%0AGrad i broj lokacija:%0D%0AKad vam odgovara razgovor od 15 minuta:%0D%0A"
         },
         "note": "LiftDuels je na App Store-u za iOS. Android aplikacija stiže uskoro.",
         "backLink": {

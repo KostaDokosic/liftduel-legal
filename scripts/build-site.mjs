@@ -4,7 +4,7 @@
 // Writes: index.html, sr/index.html, gyms/index.html, sr/gyms/index.html, sitemap.xml, robots.txt, llms.txt
 // Source: site/copy.en.json, site/copy.sr.json (texts), site/images.json (which screen goes where), site/alts.json (alt texts),
 //         site/jsonld.json (structured data), assets/img-index.json (image sizes). Edit those, not the generated HTML.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,14 +25,21 @@ const APP_STORE = COPY.en.common.stores.appStoreHref;
 
 // Small UI strings that are not marketing copy.
 const UI = {
-  en: { you: 'You', them: 'Them', friend: 'Friend', live: 'Live', illustration: 'Illustration of a duel. Names and numbers are examples.', exercisesWon: 'Exercises won', boardLabel: 'Example duel score. You 3, Friend 2.', getApp: 'Get the app', menu: 'Main', devPill: 'In development', soon: 'Coming soon', free: 'Free', proTag: 'PRO', optional: 'Optional' },
-  sr: { you: 'Ti', them: 'On', friend: 'Prijatelj', live: 'Uživo', illustration: 'Ilustracija dvoboja. Imena i brojevi su primeri.', exercisesWon: 'Osvojene vežbe', boardLabel: 'Primer rezultata dvoboja. Ti 3, Prijatelj 2.', getApp: 'Preuzmi', menu: 'Glavni meni', devPill: 'U razvoju', soon: 'Uskoro', free: 'Besplatno', proTag: 'PRO', optional: 'Opciono' },
+  en: { you: 'You', them: 'Them', friend: 'Friend', live: 'Live', illustration: 'Illustration of a duel. Names and numbers are examples.', exercisesWon: 'Exercises won', boardLabel: 'Example duel score. You 3, Friend 2.', getApp: 'Get the app', menu: 'Main', devPill: 'In development', soon: 'Coming soon', free: 'Free', proTag: 'PRO', optional: 'Optional', watch: 'Watch the demo', close: 'Close the video', videoLabel: 'LiftDuels demo video' },
+  sr: { you: 'Ti', them: 'On', friend: 'Prijatelj', live: 'Uživo', illustration: 'Ilustracija dvoboja. Imena i brojevi su primeri.', exercisesWon: 'Osvojene vežbe', boardLabel: 'Primer rezultata dvoboja. Ti 3, Prijatelj 2.', getApp: 'Preuzmi', menu: 'Glavni meni', devPill: 'U razvoju', soon: 'Uskoro', free: 'Besplatno', proTag: 'PRO', optional: 'Opciono', watch: 'Pogledaj video', close: 'Zatvori video', videoLabel: 'LiftDuels video prezentacija' },
 };
 const LEGAL = {
   en: { privacy: '/privacy.html', terms: '/terms.html', support: '/support.html', del: '/delete-account.html' },
   sr: { privacy: '/sr/privacy.html', terms: '/sr/terms.html', support: '/sr/support.html', del: '/sr/delete-account.html' },
 };
 const PAGES = { landing: { en: '/', sr: '/sr/' }, gyms: { en: '/gyms/', sr: '/sr/gyms/' } };
+
+// Optional demo videos. Drop the files in assets/video/ and rebuild; with no files nothing about video appears on the page.
+//   hero-loop.mp4 (+ hero-loop.webm): a 6 to 12 second silent loop, shown in the hero phone instead of the screenshot.
+//   hero.mp4 (+ hero.webm): the full demo, opens in a dialog from the Watch the demo button. Optional hero.en.vtt / hero.sr.vtt captions.
+const has = (p) => existsSync(join(root, p));
+const VIDEO = { loop: has('assets/video/hero-loop.mp4'), full: has('assets/video/hero.mp4') };
+const sources = (base) => `${has(`assets/video/${base}.webm`) ? `<source src="/assets/video/${base}.webm" type="video/webm">` : ''}<source src="/assets/video/${base}.mp4" type="video/mp4">`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sec = (copy, page, id) => copy[page].sections.find((s) => s.id === id);
@@ -53,7 +60,7 @@ function phone(id, lang, w, { eager = false, cls = '' } = {}) {
   const m = manifest[id];
   const mid = m.widths[Math.floor(m.widths.length / 2)];
   const f = m.files[mid];
-  return `<figure class="phone phone--full ${cls}" style="--w:${w};--ar:${f.width}/${f.height}">${picture(id, lang, { w, eager })}</figure>`;
+  return `<figure class="phone phone--full ${cls}" style="${w ? `--w:${w};` : ''}--ar:${f.width}/${f.height}">${picture(id, lang, { w: w ?? 260, eager })}</figure>`;
 }
 const storeIos = (copy) => `<a class="store store--ios" href="${esc(APP_STORE)}" rel="noopener">${icons.apple}<span><small>${esc(copy.common.stores.appStoreLabel.split(' ').slice(0, 3).join(' '))}</small>App Store</span></a>`;
 const storeAnd = (copy, lang) => `<span class="store store--and" aria-disabled="true">${icons.play}<span><small>Android</small>${esc(UI[lang].soon)}</span></span>`;
@@ -149,16 +156,30 @@ function structuredData(lang, page) {
 }
 
 // ---------- landing sections ----------
+function heroVisual(lang) {
+  if (!VIDEO.loop) return phone(images.landing.hero, lang, 300, { eager: true, cls: 'phone--float' });
+  const id = images.landing.hero, m = manifest[id], mid = m.widths[Math.floor(m.widths.length / 2)], f = m.files[mid];
+  return `<figure class="phone phone--full phone--float" style="--w:300;--ar:${f.width}/${f.height}"><video class="hero__video" muted loop playsinline autoplay preload="metadata" poster="/assets/img/${id}-${mid}.webp" width="${f.width}" height="${f.height}" aria-label="${esc(alts[id]?.[lang] ?? '')}">${sources('hero-loop')}</video></figure>`;
+}
+function watchButton(lang) {
+  if (!VIDEO.full) return '';
+  return `<a class="btn btn--ghost hero__watch" href="/assets/video/hero.mp4" data-video="demo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(UI[lang].watch)}</a>`;
+}
+function videoDialog(lang) {
+  if (!VIDEO.full) return '';
+  const vtt = has(`assets/video/hero.${lang}.vtt`) ? `<track kind="captions" src="/assets/video/hero.${lang}.vtt" srclang="${lang === 'sr' ? 'sr-Latn' : 'en'}" label="${lang === 'sr' ? 'Srpski' : 'English'}" default>` : '';
+  return `<dialog class="vid" id="demo" aria-label="${esc(UI[lang].videoLabel)}"><button class="vid__x" type="button" aria-label="${esc(UI[lang].close)}">&times;</button><video controls playsinline preload="none">${sources('hero')}${vtt}</video></dialog>`;
+}
 function hero(lang) {
   const copy = COPY[lang], s = sec(copy, 'landing', 'hero'), u = UI[lang];
   const parts = s.headline.split(/(?<=\.)\s+/);
   const cls = ['', 'you', 'them'];
   return `<section class="hero"><div class="wrap hero__grid"><div class="hero__txt">
 <h1>${parts.map((p, i) => `<span${cls[i] ? ` class="${cls[i]}"` : ''}>${esc(p)}</span>`).join(' ')}</h1>
-<p class="hero__lead">${esc(s.eyebrow.replace(/\.$/, ''))}. ${esc(s.subhead)}</p>${stores(copy, lang)}<p class="muted" style="margin-top:var(--s-4);font-size:.9375rem">${esc(s.proofLine)}</p></div>
+<p class="hero__lead">${esc(s.eyebrow.replace(/\.$/, ''))}. ${esc(s.subhead)}</p>${stores(copy, lang).replace('</div>', watchButton(lang) + '</div>')}<p class="muted" style="margin-top:var(--s-4);font-size:.9375rem">${esc(s.proofLine)}</p></div>
 <div class="stage"><div class="stage__you" aria-hidden="true"></div><div class="stage__them" aria-hidden="true"></div>
 <span class="stage__tag stage__tag--you" aria-hidden="true">${esc(u.you)}</span><span class="stage__tag stage__tag--them" aria-hidden="true">${esc(u.them)}</span>
-${phone(images.landing.hero, lang, 300, { eager: true, cls: 'phone--float' })}</div></div></section>`;
+${heroVisual(lang)}</div></div></section>`;
 }
 const tagline = (lang) => `<section class="tagline"><div class="wrap tagline__grid"><p>${esc(sec(COPY[lang], 'landing', 'tagline').headline)}</p><div class="tagline__vis" aria-hidden="false">${images.landing.tagline.map((id) => phone(id, lang, 190)).join('')}</div></div></section>`;
 const head2 = (s) => `<div class="sec__head rv"><h2>${esc(s.headline)}</h2>${s.subhead ? `<p>${esc(s.subhead)}</p>` : ''}</div>`;
@@ -237,8 +258,9 @@ function gymsPage(lang) {
   const h = sec(copy, 'gyms', 'hero'), w = sec(copy, 'gyms', 'what-works-now'), d = sec(copy, 'gyms', 'in-development'), p = sec(copy, 'gyms', 'pilot');
   const st = sec(copy, 'gyms', 'steps'), ask = sec(copy, 'gyms', 'ask'), ct = sec(copy, 'gyms', 'contact');
   const g = images.gyms;
-  const cover = `<section class="slide cover"><div class="wrap cover__grid"><div class="cover__txt"><h1>${esc(h.headline)}</h1><p class="sub">${esc(h.subhead)}</p><p class="cover__line you-t">${esc(h.proofLine)}</p><a class="btn" href="${esc(h.cta.href)}">${esc(h.cta.label)}</a></div>
-<div class="fan" aria-label="${esc(alts[g.fan[1]][lang])}">${g.fan.map((id, i) => phone(id, lang, i === 1 ? 260 : 210, { eager: i === 1 })).join('')}</div></div></section>`;
+  const mail = `mailto:${esc(copy.common.footer.contactEmail)}`;
+  const cover = `<section class="slide cover"><div class="wrap cover__grid"><div class="cover__txt"><h1>${esc(h.headline)}</h1><p class="sub">${esc(h.subhead)}</p><p class="cover__line you-t">${esc(h.proofLine)}</p><a class="btn" href="${esc(h.cta.href)}">${esc(h.cta.label)}</a><p class="cover__mail">${esc(h.emailPrefix)} <a href="${mail}">${esc(copy.common.footer.contactEmail)}</a></p></div>
+<div class="fan gfan" aria-label="${esc(alts[g.fan[0]][lang])}">${g.fan.map((id, i) => phone(id, lang, null, { eager: i === 0 })).join('')}<ul class="gfan__chips">${h.chips.map((t, i) => `<li class="gfan__chip gfan__chip--${i + 1}">${esc(t)}</li>`).join('')}</ul></div></div></section>`;
   const works = `<section class="slide slide--alt" id="works"><div class="wrap"><h2>${esc(w.headline)}</h2><p class="sub">${esc(w.subhead)}</p><div class="cards cards--3">${w.cards.map((c, i) => `<article class="card rv" style="--i:${i}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join('')}</div>
 <div class="minis" aria-hidden="false">${g.minis.map((id) => phone(id, lang, 170)).join('')}</div></div></section>`;
   const dev = `<section class="slide devband" id="in-development"><div class="wrap"><span class="pill tag">${esc(u.devPill)}</span><h2>${esc(d.headline)}</h2><p class="sub">${esc(d.subhead)}</p><div class="cards">${d.cards.map((c, i) => `<article class="card card--dev rv" style="--i:${i}"><span class="pill">${esc(c.tag ?? u.devPill)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join('')}</div></div></section>`;
@@ -261,6 +283,7 @@ ${nav(lang, which)}
 <main id="main">
 ${body}
 </main>
+${which === 'landing' ? videoDialog(lang) : ''}
 ${footer(lang)}
 <script src="/js/site.js?v=${JS_V}" defer></script>
 </body>
