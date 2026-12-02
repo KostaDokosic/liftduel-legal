@@ -157,10 +157,14 @@ function structuredData(lang, page) {
 }
 
 // ---------- landing sections ----------
+// The hero phone is a small 3D object: stacked rounded layers behind the screen make the edge, CSS tilts it, site.js follows the pointer.
 function heroVisual(lang) {
-  if (!VIDEO.loop) return phone(images.landing.hero, lang, 300, { eager: true, cls: 'phone--float' });
   const id = images.landing.hero, m = manifest[id], mid = m.widths[Math.floor(m.widths.length / 2)], f = m.files[mid];
-  return `<figure class="phone phone--full phone--float" style="--w:300;--ar:${f.width}/${f.height}"><video class="hero__video" muted loop playsinline autoplay preload="metadata" poster="/assets/img/${id}-${mid}.webp" width="${f.width}" height="${f.height}" aria-label="${esc(alts[id]?.[lang] ?? '')}">${sources('hero-loop')}</video></figure>`;
+  const layers = Array.from({ length: 14 }, (_, i) => `<i style="--z:-${i + 1}"></i>`).join('');
+  const screen = VIDEO.loop
+    ? `<figure class="phone phone--full" style="--ar:${f.width}/${f.height}"><video class="hero__video" muted loop playsinline autoplay preload="metadata" poster="/assets/img/${id}-${mid}.webp" width="${f.width}" height="${f.height}" aria-label="${esc(alts[id]?.[lang] ?? '')}">${sources('hero-loop')}</video></figure>`
+    : phone(id, lang, null, { eager: true });
+  return `<div class="p3d"><div class="p3d__body" style="--ar:${f.width}/${f.height}">${layers}${screen}</div></div>`;
 }
 function watchButton(lang) {
   if (!VIDEO.full) return '';
@@ -178,9 +182,7 @@ function hero(lang) {
   return `<section class="hero"><div class="wrap hero__grid"><div class="hero__txt">
 <h1>${parts.map((p, i) => `<span${cls[i] ? ` class="${cls[i]}"` : ''}>${esc(p)}</span>`).join(' ')}</h1>
 <p class="hero__lead">${esc(s.eyebrow.replace(/\.$/, ''))}. ${esc(s.subhead)}</p>${stores(copy, lang).replace('</div>', watchButton(lang) + '</div>')}<p class="muted" style="margin-top:var(--s-4);font-size:.9375rem">${esc(s.proofLine)}</p></div>
-<div class="stage"><div class="stage__you" aria-hidden="true"></div><div class="stage__them" aria-hidden="true"></div>
-<span class="stage__tag stage__tag--you" aria-hidden="true">${esc(u.you)}</span><span class="stage__tag stage__tag--them" aria-hidden="true">${esc(u.them)}</span>
-${heroVisual(lang)}</div></div></section>`;
+<div class="stage">${heroVisual(lang)}</div></div></section>`;
 }
 const tagline = (lang) => `<section class="tagline"><div class="wrap tagline__grid"><p>${esc(sec(COPY[lang], 'landing', 'tagline').headline)}</p><div class="tagline__vis" aria-hidden="false">${images.landing.tagline.map((id) => phone(id, lang, 190)).join('')}</div></div></section>`;
 const head2 = (s) => `<div class="sec__head rv"><h2>${esc(s.headline)}</h2>${s.subhead ? `<p>${esc(s.subhead)}</p>` : ''}</div>`;
