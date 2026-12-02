@@ -24,11 +24,11 @@
       "3": "weekly-report",
       "4": "weight-stats"
     },
-    "coach": [
-      "coach-workout",
-      "ask-coach",
-      "coach-picker"
-    ],
+    "coach": {
+      "0": "coach-workout",
+      "1": "coach-picker",
+      "3": "ask-coach"
+    },
     "tagline": [
       "active-workout",
       "duel",

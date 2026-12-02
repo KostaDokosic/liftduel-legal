@@ -447,24 +447,10 @@ p{text-wrap:pretty}
   .tagline__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .tagline__vis .phone{--w:190}
 }
-.coach__grid{display:grid;gap:var(--s-8);grid-template-columns:minmax(0,1fr);align-items:center}
-.coach__list{display:grid;gap:var(--s-4)}
-.coach__list article{background:var(--surface);border-radius:var(--r-2);padding:var(--s-5) var(--s-6)}
-.coach__list h3{font-size:var(--fs-1);line-height:1.1}
-.coach__list p{margin-top:var(--s-2);color:var(--muted)}
-.coach__vis{display:flex;justify-content:center;align-items:flex-end;gap:var(--s-4)}
-.coach__vis .phone{--w:140}
-.coach__vis .phone:nth-child(2){--w:170}
-@media (min-width:960px){
-  .coach__grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s-8)}
-  .coach__vis{align-self:center}
-  .coach__vis .phone{--w:180}
-  .coach__vis .phone:nth-child(2){--w:215}
-}
 @media (min-width:1100px){.prog--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .prog--3 .phone{--w:240}
 
-@media (max-width:599px){.coach__vis .phone:nth-child(3),.tagline__vis .phone:nth-child(3){display:none}.coach__vis .phone,.coach__vis .phone:nth-child(2),.tagline__vis .phone{--w:150}}
+@media (max-width:599px){.tagline__vis .phone:nth-child(3){display:none}.tagline__vis .phone{--w:150}}
 
 /* ---------- progress: wide cards, text beside a phone ---------- */
 .prog--wide article{flex-direction:row;align-items:center;gap:var(--s-6);padding:var(--s-6)}
@@ -477,6 +463,17 @@ p{text-wrap:pretty}
   .prog--wide article:last-child:nth-child(odd){grid-column:1 / -1}
   .prog--wide .phone{--w:190}
 }
+
+/* ---------- coach: roster, three cards with a phone, one wide strip ---------- */
+.coach__roster{list-style:none;margin:0 0 var(--s-8);padding:0;display:grid;gap:var(--s-4);grid-template-columns:repeat(3,minmax(0,1fr))}
+.coach__roster li{display:flex;flex-direction:column;align-items:center;gap:var(--s-2);background:var(--surface);border-radius:var(--r-2);padding:var(--s-4) var(--s-3) var(--s-3)}
+.coach__roster img{width:min(100%,120px);height:auto}
+.coach__roster span{font-weight:800;letter-spacing:-.02em}
+@media (min-width:760px){.coach__roster{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.prog--top .prog__txt p{margin-top:var(--s-3)}
+.coach__next{margin-top:var(--s-5);background:var(--surface);border-radius:var(--r-2);padding:var(--s-6)}
+.coach__next h3{font-size:var(--fs-2);line-height:1.05}
+.coach__next p{margin-top:var(--s-3);color:var(--muted);max-width:70ch}
 
 /* ---------- print: the gyms deck becomes A4 pages ---------- */
 @media print{

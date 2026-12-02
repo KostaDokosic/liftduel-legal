@@ -188,11 +188,16 @@ function duels(lang) {
 <div class="duels__vis rv">${phone(images.landing.duels, lang, 280)}</div></div></div></section>`;
 }
 
+const ROSTER = ['Moko', 'Bubba', 'Rocco', 'Ziggy', 'Bruno', 'Tank'];
 function coach(lang) {
   const s = sec(COPY[lang], 'landing', 'coach');
-  const cards = s.cards.map((c, i) => `<article class="rv" style="--i:${i}"><h3>${esc(c.title)}${c.tag ? ` <span class="pill">${esc(c.tag)}</span>` : ''}</h3><p>${esc(c.text)}</p></article>`).join('');
-  const shots = images.landing.coach.map((id) => phone(id, lang, 200)).join('');
-  return `<section class="sec" id="coach"><div class="wrap coach__grid"><div class="coach__txt">${head2(s)}<div class="coach__list">${cards}</div></div><div class="coach__vis rv">${shots}</div></div></section>`;
+  const title = (c) => `${esc(c.title)}${c.tag ? ` <span class="pill">${esc(c.tag)}</span>` : ''}`;
+  const roster = ROSTER.map((n) => `<li><img src="/assets/mascot/${n.toLowerCase()}.webp" width="120" height="120" alt="" loading="lazy" decoding="async"><span>${n}</span></li>`).join('');
+  const withShot = s.cards.map((c, i) => [c, images.landing.coach[String(i)]]).filter(([, id]) => id);
+  const plain = s.cards.filter((_, i) => !images.landing.coach[String(i)]);
+  const cards = withShot.map(([c, id], i) => `<article class="rv" style="--i:${i}"><div class="prog__txt"><h3>${title(c)}</h3><p>${esc(c.text)}</p></div>${phone(id, lang, 240)}</article>`).join('');
+  const extra = plain.map((c) => `<article class="coach__next rv"><h3>${title(c)}</h3><p>${esc(c.text)}</p></article>`).join('');
+  return `<section class="sec" id="coach"><div class="wrap">${head2(s)}<ul class="coach__roster rv" aria-label="${ROSTER.join(', ')}">${roster}</ul><div class="prog prog--3 prog--top">${cards}</div>${extra}</div></section>`;
 }
 
 function progress(lang) {
