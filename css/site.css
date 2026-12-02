@@ -314,7 +314,7 @@ p{text-wrap:pretty}
 .prog article{background:var(--surface);border-radius:var(--r-2);padding:var(--s-6);display:flex;flex-direction:column;gap:var(--s-5);overflow:hidden}
 .prog h3{font-size:var(--fs-2);line-height:1.05}
 .prog p{color:var(--muted)}
-.prog .phone{margin-inline:auto;margin-bottom:calc(var(--s-6) * -1);margin-top:auto;--w:220}
+.prog .phone{margin-inline:auto;margin-top:auto;--w:220}
 @media (min-width:760px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1100px){.prog{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .prog+.more{margin-top:var(--s-5)}
@@ -457,12 +457,15 @@ p{text-wrap:pretty}
 .coach__vis .phone{--w:140}
 .coach__vis .phone:nth-child(2){--w:170}
 @media (min-width:960px){
-  .coach__grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s-9)}
-  .coach__vis .phone{--w:170}
-  .coach__vis .phone:nth-child(2){--w:210}
+  .coach__grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s-8)}
+  .coach__vis{align-self:center}
+  .coach__vis .phone{--w:180}
+  .coach__vis .phone:nth-child(2){--w:215}
 }
-@media (min-width:1100px){.prog--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.prog--3{grid-template-columns:repeat(3,minmax(0,1fr))}.prog:not(.prog--3) h3{font-size:var(--fs-1);hyphens:auto;overflow-wrap:break-word}}
 .prog--3 .phone{--w:240}
+
+@media (max-width:599px){.coach__vis .phone:nth-child(3),.tagline__vis .phone:nth-child(3){display:none}.coach__vis .phone,.coach__vis .phone:nth-child(2),.tagline__vis .phone{--w:150}}
 
 /* ---------- print: the gyms deck becomes A4 pages ---------- */
 @media print{

@@ -5,6 +5,7 @@
 // Source: site/copy.en.json, site/copy.sr.json (texts), site/images.json (which screen goes where), site/alts.json (alt texts),
 //         site/jsonld.json (structured data), assets/img-index.json (image sizes). Edit those, not the generated HTML.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +18,9 @@ const icons = read('site/icons.json');
 const jsonld = read('site/jsonld.json');
 const COPY = { en: read('site/copy.en.json'), sr: read('site/copy.sr.json') };
 const ORIGIN = 'https://liftduels.app';
+// Content hash in the URL so a changed stylesheet or script is never served from a browser cache.
+const ver = (p) => createHash('sha1').update(readFileSync(join(root, p))).digest('hex').slice(0, 8);
+const CSS_V = ver('css/site.css'), JS_V = ver('js/site.js');
 const APP_STORE = COPY.en.common.stores.appStoreHref;
 
 // Small UI strings that are not marketing copy.
@@ -49,7 +53,7 @@ function phone(id, lang, w, { eager = false, cls = '' } = {}) {
   const m = manifest[id];
   const mid = m.widths[Math.floor(m.widths.length / 2)];
   const f = m.files[mid];
-  return `<figure class="phone ${cls}" style="--w:${w};--ar:${f.width}/${f.height}">${picture(id, lang, { w, eager })}</figure>`;
+  return `<figure class="phone phone--full ${cls}" style="--w:${w};--ar:${f.width}/${f.height}">${picture(id, lang, { w, eager })}</figure>`;
 }
 const storeIos = (copy) => `<a class="store store--ios" href="${esc(APP_STORE)}" rel="noopener">${icons.apple}<span><small>${esc(copy.common.stores.appStoreLabel.split(' ').slice(0, 3).join(' '))}</small>App Store</span></a>`;
 const storeAnd = (copy, lang) => `<span class="store store--and" aria-disabled="true">${icons.play}<span><small>Android</small>${esc(UI[lang].soon)}</span></span>`;
@@ -124,7 +128,7 @@ ${page === 'landing' ? '<meta name="apple-itunes-app" content="app-id=6825331857
 <link rel="manifest" href="/assets/site.webmanifest">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 ${heroPreload}
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=${CSS_V}">
 <script>document.documentElement.className+=' js'</script>
 ${structuredData(lang, page)}
 </head>`;
@@ -255,7 +259,7 @@ ${nav(lang, which)}
 ${body}
 </main>
 ${footer(lang)}
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
