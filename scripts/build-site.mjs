@@ -197,13 +197,11 @@ function coach(lang) {
 
 function progress(lang) {
   const s = sec(COPY[lang], 'landing', 'progress');
-  let cards = '', more = '';
-  s.cards.forEach((c, i) => {
+  const cards = s.cards.map((c, i) => {
     const img = images.landing.progress[String(i)];
-    if (img) cards += `<article class="rv" style="--i:${i}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${phone(img, lang, 220)}</article>`;
-    else more += `<article class="rv"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`;
-  });
-  return `<section class="sec" id="progress"><div class="wrap">${head2(s)}<div class="prog">${cards}</div>${more ? `<div class="more">${more}</div>` : ''}</div></section>`;
+    return `<article class="rv" style="--i:${i % 2}"><div class="prog__txt"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>${img ? phone(img, lang, 170) : ''}</article>`;
+  }).join('');
+  return `<section class="sec" id="progress"><div class="wrap">${head2(s)}<div class="prog prog--wide">${cards}</div></div></section>`;
 }
 
 function pro(lang) {

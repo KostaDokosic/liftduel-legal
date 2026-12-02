@@ -103,13 +103,13 @@ p{text-wrap:pretty}
   width:calc(var(--w) * 1px);max-width:100%;
   aspect-ratio:var(--ar);
   border:var(--bezel) solid var(--line);border-bottom-width:0;
-  border-radius:var(--r-phone) var(--r-phone) 0 0;
+  border-radius:calc(var(--w) * .13px) calc(var(--w) * .13px) 0 0;
   background:var(--bg);overflow:hidden;
   contain:paint;
 }
 .phone>img{width:100%;height:100%;object-fit:cover;object-position:top}
 .phone--raw>img{height:auto;width:100%;margin-top:calc(-150 / 1179 * 100%)}
-.phone--full{border-bottom-width:var(--bezel);border-radius:var(--r-phone)}  /* complete device, with bottom edge */
+.phone--full{border-bottom-width:var(--bezel);border-radius:calc(var(--w) * .13px)}  /* complete device, with bottom edge */
 .phone--float{box-shadow:var(--float)}
 /* fade the bottom of a cropped phone into the next band (flat colour, not a gradient: use a solid cover) */
 .phone--cut{margin-bottom:calc(var(--s-7) * -1)}
@@ -316,7 +316,6 @@ p{text-wrap:pretty}
 .prog p{color:var(--muted)}
 .prog .phone{margin-inline:auto;margin-top:auto;--w:220}
 @media (min-width:760px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.prog{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .prog+.more{margin-top:var(--s-5)}
 
 /* ---------- PRO ---------- */
@@ -462,10 +461,22 @@ p{text-wrap:pretty}
   .coach__vis .phone{--w:180}
   .coach__vis .phone:nth-child(2){--w:215}
 }
-@media (min-width:1100px){.prog--3{grid-template-columns:repeat(3,minmax(0,1fr))}.prog:not(.prog--3) h3{font-size:var(--fs-1);hyphens:auto;overflow-wrap:break-word}}
+@media (min-width:1100px){.prog--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .prog--3 .phone{--w:240}
 
 @media (max-width:599px){.coach__vis .phone:nth-child(3),.tagline__vis .phone:nth-child(3){display:none}.coach__vis .phone,.coach__vis .phone:nth-child(2),.tagline__vis .phone{--w:150}}
+
+/* ---------- progress: wide cards, text beside a phone ---------- */
+.prog--wide article{flex-direction:row;align-items:center;gap:var(--s-6);padding:var(--s-6)}
+.prog--wide .prog__txt{flex:1;min-width:0}
+.prog--wide .prog__txt p{margin-top:var(--s-3)}
+.prog--wide .phone{--w:170;flex:none;margin:0}
+@media (max-width:559px){.prog--wide article{flex-direction:column;align-items:stretch}.prog--wide .phone{margin-inline:auto}}
+@media (min-width:860px){
+  .prog--wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prog--wide article:last-child:nth-child(odd){grid-column:1 / -1}
+  .prog--wide .phone{--w:190}
+}
 
 /* ---------- print: the gyms deck becomes A4 pages ---------- */
 @media print{
