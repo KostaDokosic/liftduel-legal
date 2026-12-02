@@ -263,8 +263,8 @@ function gymsPage(lang) {
   const st = sec(copy, 'gyms', 'steps'), ask = sec(copy, 'gyms', 'ask'), ct = sec(copy, 'gyms', 'contact');
   const g = images.gyms;
   const mail = `mailto:${esc(copy.common.footer.contactEmail)}`;
-  const cover = `<section class="slide cover"><div class="wrap cover__grid"><div class="cover__txt"><h1>${esc(h.headline)}</h1><p class="sub">${esc(h.subhead)}</p><p class="cover__line you-t">${esc(h.proofLine)}</p><a class="btn" href="${esc(h.cta.href)}">${esc(h.cta.label)}</a><p class="cover__mail">${esc(h.emailPrefix)} <a href="${mail}">${esc(copy.common.footer.contactEmail)}</a></p></div>
-<div class="fan gfan" aria-label="${esc(alts[g.fan[0]][lang])}">${g.fan.map((id, i) => phone(id, lang, null, { eager: i === 0 })).join('')}<ul class="gfan__chips">${h.chips.map((t, i) => `<li class="gfan__chip gfan__chip--${i + 1}">${esc(t)}</li>`).join('')}</ul></div></div></section>`;
+  const cover = `<section class="slide cover"><div class="wrap cover__grid"><div class="cover__txt"><h1>${esc(h.headline)}</h1><p class="sub">${esc(h.subhead)}</p><p class="cover__line you-t">${esc(h.proofLine)}</p><a class="btn" href="${esc(h.cta.href)}">${esc(h.cta.label)}</a><p class="cover__mail">${esc(h.emailPrefix)} <a href="${mail}">${esc(copy.common.footer.contactEmail)}</a></p><ul class="cover__chips">${h.chips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+<div class="cover__demo">${demoMarkup(lang)}</div></div></section>`;
   const works = `<section class="slide slide--alt" id="works"><div class="wrap"><h2>${esc(w.headline)}</h2><p class="sub">${esc(w.subhead)}</p><div class="cards cards--3">${w.cards.map((c, i) => `<article class="card rv" style="--i:${i}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join('')}</div>
 <div class="minis" aria-hidden="false">${g.minis.map((id) => phone(id, lang, 170)).join('')}</div></div></section>`;
   const dev = `<section class="slide devband" id="in-development"><div class="wrap"><span class="pill tag">${esc(u.devPill)}</span><h2>${esc(d.headline)}</h2><p class="sub">${esc(d.subhead)}</p><div class="cards">${d.cards.map((c, i) => `<article class="card card--dev rv" style="--i:${i}"><span class="pill">${esc(c.tag ?? u.devPill)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join('')}</div></div></section>`;
@@ -290,7 +290,7 @@ ${body}
 ${which === 'landing' ? videoDialog(lang) : ''}
 ${footer(lang)}
 <script src="/js/site.js?v=${JS_V}" defer></script>
-${which === 'landing' ? `<script src="/js/duel-demo.js?v=${ver('js/duel-demo.js')}" defer></script>` : ''}
+${`<script src="/js/duel-demo.js?v=${ver('js/duel-demo.js')}" defer></script>`}
 </body>
 </html>
 `;

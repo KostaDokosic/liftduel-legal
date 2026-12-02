@@ -478,22 +478,12 @@ p{text-wrap:pretty}
 /* ---------- gyms hero: two phones and what the pilot gives ---------- */
 .cover__mail{margin-top:var(--s-4);color:var(--muted);font-size:.9375rem}
 .cover__mail a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.gfan{gap:var(--s-5);padding-inline:var(--s-5)}
-.gfan .phone:nth-of-type(1){--w:150;z-index:1}
-.gfan .phone:nth-of-type(2){--w:125;margin-bottom:var(--s-7)}
-@media (min-width:600px){.gfan .phone:nth-of-type(1){--w:230}.gfan .phone:nth-of-type(2){--w:190}}
-.gfan{flex-wrap:wrap;align-content:flex-end;padding-bottom:var(--s-5)}
-.gfan__chips{list-style:none;margin:var(--s-4) 0 0;padding:0;flex:0 0 100%;display:flex;flex-direction:column;align-items:center;gap:var(--s-2);z-index:2}
-.gfan__chip{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:var(--s-2) var(--s-4);font-weight:700;font-size:.875rem;line-height:1.2;box-shadow:var(--float);text-align:center}
-@media (min-width:960px){
-  .gfan{flex-wrap:nowrap;padding-bottom:0}
-  .gfan .phone:nth-of-type(1){--w:260}.gfan .phone:nth-of-type(2){--w:210}
-  .gfan__chips{position:absolute;inset:0;margin:0;display:block;pointer-events:none}
-  .gfan__chip{position:absolute;font-size:.9375rem;max-width:260px;text-align:left}
-  .gfan__chip--1{left:4%;top:7%}
-  .gfan__chip--2{right:4%;top:11%}
-  .gfan__chip--3{left:5%;bottom:6%}
-}
+.cover__demo{align-self:center}
+.cover__demo .demo{margin-top:0}
+.cover__chips{list-style:none;margin:var(--s-6) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.cover__chips li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:var(--s-2) var(--s-4);font-weight:700;font-size:.875rem;line-height:1.2}
+@media (min-width:960px){.cover .cover__txt h1{font-size:clamp(2.5rem,3.8vw,4.1rem);max-width:15ch}.cover__grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
+
 
 /* ---------- optional demo video: loop in the hero phone, full video in a dialog ---------- */
 .phone>video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
