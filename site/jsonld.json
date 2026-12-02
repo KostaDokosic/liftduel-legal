@@ -7,7 +7,7 @@
       "@id": "https://liftduels.app/#org",
       "name": "LiftDuels",
       "url": "https://liftduels.app/",
-      "logo": "https://liftduels.app/logo-512.png",
+      "logo": "https://liftduels.app/assets/icon-512.png",
       "contactPoint": [
         {
           "@type": "ContactPoint",
@@ -75,7 +75,7 @@
       "publisher": {
         "@id": "https://liftduels.app/#org"
       },
-      "image": "https://liftduels.app/og/liftduels-og.png"
+      "image": "https://liftduels.app/assets/og-landing-en.jpg"
     },
     "MobileApplication_sr": {
       "@context": "https://schema.org",
@@ -108,7 +108,7 @@
       "publisher": {
         "@id": "https://liftduels.app/#org"
       },
-      "image": "https://liftduels.app/og/liftduels-og.png"
+      "image": "https://liftduels.app/assets/og-landing-en.jpg"
     },
     "FAQPage_en": {
       "@context": "https://schema.org",

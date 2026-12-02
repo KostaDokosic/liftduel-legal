@@ -3,7 +3,7 @@
 //   node scripts/build-site.mjs
 // Writes: index.html, sr/index.html, gyms/index.html, sr/gyms/index.html, sitemap.xml, robots.txt, llms.txt
 // Source: site/copy.en.json, site/copy.sr.json (texts), site/images.json (which screen goes where), site/alts.json (alt texts),
-//         site/jsonld.json (structured data), assets/manifest.json (image sizes). Edit those, not the generated HTML.
+//         site/jsonld.json (structured data), assets/img-index.json (image sizes). Edit those, not the generated HTML.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,7 +36,7 @@ const sec = (copy, page, id) => copy[page].sections.find((s) => s.id === id);
 // ---------- pieces ----------
 function picture(id, lang, { w, eager = false, sizes } = {}) {
   const m = manifest[id];
-  if (!m) throw new Error(`image ${id} is not in assets/manifest.json`);
+  if (!m) throw new Error(`image ${id} is not in assets/img-index.json`);
   const widths = m.widths;
   const set = (ext) => widths.map((x) => `/assets/img/${id}-${x}.${ext} ${x}w`).join(', ');
   const mid = widths[Math.floor(widths.length / 2)];
@@ -188,6 +188,12 @@ function duels(lang) {
 <div class="duels__vis rv">${phone(images.landing.duels, lang, 280)}</div></div></div></section>`;
 }
 
+function coach(lang) {
+  const s = sec(COPY[lang], 'landing', 'coach');
+  const cards = s.cards.map((c, i) => `<article class="rv" style="--i:${i}"><h3>${esc(c.title)}${c.tag ? ` <span class="pill">${esc(c.tag)}</span>` : ''}</h3><p>${esc(c.text)}</p></article>`).join('');
+  return `<section class="sec" id="coach"><div class="wrap">${head2(s)}<div class="more">${cards}</div></div></section>`;
+}
+
 function progress(lang) {
   const s = sec(COPY[lang], 'landing', 'progress');
   let cards = '', more = '';
@@ -242,7 +248,7 @@ function gymsPage(lang) {
 // ---------- write ----------
 function page(lang, which) {
   const body = which === 'landing'
-    ? [hero(lang), duels(lang), howItWorks(lang), tagline(lang), features(lang), progress(lang), pro(lang), gymTeaser(lang), faq(lang), ctaBand(lang)].join('\n')
+    ? [hero(lang), duels(lang), coach(lang), howItWorks(lang), tagline(lang), features(lang), progress(lang), pro(lang), gymTeaser(lang), faq(lang), ctaBand(lang)].join('\n')
     : gymsPage(lang);
   return `${head(lang, which)}
 <body>
@@ -281,7 +287,7 @@ Sitemap: ${ORIGIN}/sitemap.xml
 `);
 out('llms.txt', `# LiftDuels
 
-> LiftDuels is a workout tracker for the gym with strength duels: you log sets, reps and weight (offline too), then challenge a friend to the same workout and the score changes set by set. Free to use, optional PRO. On the iOS App Store now, Android coming soon. For ages 16 and over.
+> LiftDuels is a workout tracker for the gym with strength duels: you log sets, reps and weight (offline too), then challenge a friend to the same workout and the score changes set by set. It also has a workout coach (a character on the workout screen, with AI questions in PRO), Apple Health on iPhone, and import from Hevy, Strong and Liftoff. Free to use, optional PRO. On the iOS App Store now, Android coming soon. For ages 16 and over.
 
 ## Pages
 - [Home](${ORIGIN}/): what LiftDuels does, how a duel works, PRO, FAQ
