@@ -210,7 +210,7 @@
 
   // Play only while on screen and in a visible tab.
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }).observe(root);
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; if (visible) startLoop(); else stopLoop(); }).observe(root);
   }
 
   fresh();

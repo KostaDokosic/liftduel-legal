@@ -6,6 +6,7 @@
 //         site/jsonld.json (structured data), assets/img-index.json (image sizes). Edit those, not the generated HTML.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -92,7 +93,6 @@ function head(lang, page) {
   const og = `${ORIGIN}/assets/og-${page}-${lang}.jpg`;
   const ogAlt = lang === 'sr' ? 'LiftDuels: dnevnik treninga sa dvobojima snage' : 'LiftDuels: workout tracker with strength duels';
   const en = ORIGIN + PAGES[page].en, sr = ORIGIN + PAGES[page].sr;
-  const heroPreload = page === 'landing' ? (() => { const id = images.landing.hero; const m = manifest[id]; return `<link rel="preload" as="image" type="image/avif" href="/assets/img/${id}-${m.widths[1]}.avif" imagesrcset="${m.widths.map((x) => `/assets/img/${id}-${x}.avif ${x}w`).join(', ')}" imagesizes="300px">`; })() : '';
   return `<!doctype html>
 <html lang="${htmlLang}">
 <head>
@@ -127,7 +127,6 @@ ${page === 'landing' ? '<meta name="apple-itunes-app" content="app-id=6825331857
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-${heroPreload}
 <link rel="stylesheet" href="/css/site.css?v=${CSS_V}">
 <script>document.documentElement.className+=' js'</script>
 ${structuredData(lang, page)}
@@ -156,7 +155,7 @@ function heroVisual(lang) {
 function demoMarkup(lang) {
   const u = UI[lang].demo;
   const data = esc(JSON.stringify(u));
-  return `<div class="demo" data-demo data-show="A" data-i18n="${data}" role="region" aria-label="${esc(u.label)}"><div class="demo__fallback">${heroVisual(lang)}</div><div class="demo__stage"></div>
+  return `<div class="demo" data-demo data-show="A" data-i18n="${data}" role="region" aria-label="${esc(u.label)}"><div class="demo__stage"><noscript>${heroVisual(lang)}</noscript></div>
 <div class="demo__bar"><div class="demo__tabs" role="group"><button type="button" data-view="A" aria-pressed="true">${esc(u.tabA)}</button><button type="button" data-view="B" aria-pressed="false">${esc(u.tabB)}</button></div><p>${esc(u.hint)}</p><button type="button" class="btn btn--ghost demo__replay" data-replay>${esc(u.replay)}</button></div></div>`;
 }
 function hero(lang) {
@@ -284,12 +283,20 @@ out('gyms/index.html', page('en', 'gyms'));
 out('sr/gyms/index.html', page('sr', 'gyms'));
 
 const today = new Date().toISOString().slice(0, 10);
+// lastmod is the date the content last changed (last commit touching it, or today when it has uncommitted changes), not the build date.
+const gitDate = (paths) => {
+  try {
+    if (execSync(`git status --porcelain -- ${paths}`, { cwd: root }).toString().trim()) return today;
+    return execSync(`git log -1 --format=%cs -- ${paths}`, { cwd: root }).toString().trim() || today;
+  } catch { return today; }
+};
+const SITE_DATE = gitDate('site js css assets/img assets/mascot');
 const alt = (k) => ['en', 'sr', 'x-default'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN + PAGES[k][l === 'sr' ? 'sr' : 'en']}"/>`).join('');
 const legal = ['/privacy.html', '/terms.html', '/support.html', '/delete-account.html', '/sr/privacy.html', '/sr/terms.html', '/sr/support.html', '/sr/delete-account.html'];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['landing', 'gyms'].flatMap((k) => ['en', 'sr'].map((l) => `<url><loc>${ORIGIN + PAGES[k][l]}</loc><lastmod>${today}</lastmod>${alt(k)}</url>`)).join('\n')}
-${legal.map((p) => `<url><loc>${ORIGIN + p}</loc></url>`).join('\n')}
+${['landing', 'gyms'].flatMap((k) => ['en', 'sr'].map((l) => `<url><loc>${ORIGIN + PAGES[k][l]}</loc><lastmod>${SITE_DATE}</lastmod>${alt(k)}</url>`)).join('\n')}
+${legal.map((p) => `<url><loc>${ORIGIN + p}</loc><lastmod>${gitDate(p.slice(1))}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 out('robots.txt', `User-agent: *
@@ -315,3 +322,31 @@ out('llms.txt', `# LiftDuels
 ## Contact
 support@liftduels.app
 `);
+
+// 404.html: GitHub Pages serves it for unknown URLs. Not indexed, no language switch (the visitor could be on any page).
+{
+  const c = COPY.en.common;
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | LiftDuels</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0F10">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=${CSS_V}">
+</head>
+<body>
+<header class="wrap nav"><a class="brand" href="/" aria-label="LiftDuels">${mark('', 44)}LiftDuels</a></header>
+<main id="main"><section class="sec nf"><div class="wrap"><h1>This page does not exist.</h1><p>The link may be old or mistyped. Here is where to go next.</p><p class="nf__cta"><a class="btn" href="/">Back to LiftDuels</a><a class="btn btn--ghost" href="/gyms/">For gyms</a></p></div></section></main>
+${footer('en')}
+</body>
+</html>
+`;
+  out('404.html', html);
+}

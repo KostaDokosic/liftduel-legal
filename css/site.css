@@ -491,11 +491,10 @@ p{text-wrap:pretty}
 .stage__you,.stage__them,.stage__tag{display:none}
 
 /* ---------- hero: interactive duel on two phones (js/duel-demo.js) ---------- */
-.demo{position:relative;z-index:1;display:grid;justify-items:center;gap:var(--s-4);margin-top:var(--s-6)}
-.demo:not(.is-live) .demo__stage,.demo:not(.is-live) .demo__bar{display:none}
-.demo.is-live .demo__fallback{display:none}
-.demo__stage{display:flex;justify-content:center;align-items:flex-end;gap:var(--s-4);width:100%}
-.demo__phone{--w:230;width:calc(var(--w) * 1px);max-width:62vw}
+.demo{--w:230;position:relative;z-index:1;display:grid;justify-items:center;gap:var(--s-4);margin-top:var(--s-6)}
+.demo:not(.is-live) .demo__bar{visibility:hidden}
+.demo__stage{display:flex;justify-content:center;align-items:flex-end;gap:var(--s-4);width:100%;min-height:calc(var(--w) * 2.0408px + var(--s-6))} /* the space is reserved before the script draws the phones, so nothing below jumps */
+.demo__phone{width:calc(var(--w) * 1px);max-width:62vw}
 .demo__phone--B{margin-bottom:var(--s-6)}
 .demo__body{position:relative;width:100%;aspect-ratio:1179/2406}
 .demo__front{position:relative;width:100%;height:100%;border:7px solid var(--line);border-radius:calc(var(--w) * .13px);overflow:hidden;background:#0c0d12;box-shadow:var(--float)}
@@ -508,13 +507,14 @@ p{text-wrap:pretty}
 @media (max-width:759px){
   .demo__tabs{display:flex}
   .demo[data-show="A"] .demo__phone--B,.demo[data-show="B"] .demo__phone--A{display:none}
-  .demo__phone{--w:270}
+  .demo{--w:270}
+  .demo__stage{min-height:calc(var(--w) * 2.0408px)}
   .demo__phone--B{margin-bottom:0}
 }
-@media (min-width:960px){.hero__grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}.hero h1{font-size:clamp(2.5rem,4vw,4.1rem)}.demo__phone{--w:225;max-width:calc(50% - var(--s-2))}}
-@media (min-width:1100px){.demo__phone{--w:255}.demo__stage{gap:var(--s-4)}}
-@media (min-width:1200px){.demo__phone{--w:280}}
-@media (min-width:1280px){.demo__phone{--w:295}}
+@media (min-width:960px){.hero__grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}.hero h1{font-size:clamp(2.5rem,4vw,4.1rem)}.demo{--w:225}.demo__phone{max-width:calc(50% - var(--s-2))}}
+@media (min-width:1100px){.demo{--w:255}.demo__stage{gap:var(--s-4)}}
+@media (min-width:1200px){.demo{--w:280}}
+@media (min-width:1280px){.demo{--w:295}}
 /* the screen is drawn at 340 px wide, like the app, then scaled to the frame */
 .d-ui{position:absolute;left:0;top:0;width:340px;height:694px;transform-origin:0 0;transform:scale(var(--k,.63));padding:42px 10px 10px;display:flex;flex-direction:column;gap:10px;background:#0c0d12;color:#f6f6f2;font-size:14px;line-height:1.2}
 .d-ui button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -617,3 +617,6 @@ html[lang="sr-Latn"] h1,html[lang="sr-Latn"] h2,html[lang="sr-Latn"] h3{hyphens:
 .contact .sub,.contact .btn,.contact .note,.contact .back,.band p,.band .hero__cta,.band .note{margin:0}
 .contact .back{padding:var(--s-2) var(--s-4)}
 
+
+.nf p{margin-top:var(--s-4);color:var(--muted);font-size:var(--fs-1)}
+.nf__cta{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-6)}

@@ -75,7 +75,16 @@
       "publisher": {
         "@id": "https://liftduels.app/#org"
       },
-      "image": "https://liftduels.app/assets/og-landing-en.jpg"
+      "image": "https://liftduels.app/assets/og-landing-en.jpg",
+      "featureList": [
+        "Workout log that works offline",
+        "Live strength duels with friends",
+        "Workout coach with six characters",
+        "Weight and reps suggestions from your own history",
+        "Muscle recovery map and weekly report",
+        "Apple Health on iPhone",
+        "Import from Hevy, Strong and Liftoff"
+      ]
     },
     "MobileApplication_sr": {
       "@context": "https://schema.org",
@@ -108,7 +117,16 @@
       "publisher": {
         "@id": "https://liftduels.app/#org"
       },
-      "image": "https://liftduels.app/assets/og-landing-en.jpg"
+      "image": "https://liftduels.app/assets/og-landing-en.jpg",
+      "featureList": [
+        "Dnevnik treninga koji radi i bez interneta",
+        "Dvoboji snage uživo sa prijateljima",
+        "Trener u treningu sa šest likova",
+        "Predlozi kilaže i ponavljanja iz tvoje istorije",
+        "Mapa oporavka mišića i nedeljni izveštaj",
+        "Apple Health na iPhone-u",
+        "Uvoz iz Hevy, Strong i Liftoff"
+      ]
     },
     "FAQPage_en": {
       "@context": "https://schema.org",
