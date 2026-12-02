@@ -3,8 +3,10 @@
 //   node scripts/build-site.mjs
 // Writes: index.html, sr/index.html, gyms/index.html, sr/gyms/index.html, sitemap.xml, robots.txt, llms.txt
 // Source: site/copy.en.json, site/copy.sr.json (texts), site/images.json (which screen goes where), site/alts.json (alt texts),
-//         site/jsonld.json (structured data), assets/manifest.json (image sizes). Edit those, not the generated HTML.
+//         site/jsonld.json (structured data), assets/img-index.json (image sizes). Edit those, not the generated HTML.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,12 +19,15 @@ const icons = read('site/icons.json');
 const jsonld = read('site/jsonld.json');
 const COPY = { en: read('site/copy.en.json'), sr: read('site/copy.sr.json') };
 const ORIGIN = 'https://liftduels.app';
+// Content hash in the URL so a changed stylesheet or script is never served from a browser cache.
+const ver = (p) => createHash('sha1').update(readFileSync(join(root, p))).digest('hex').slice(0, 8);
+const CSS_V = ver('css/site.css'), JS_V = ver('js/site.js');
 const APP_STORE = COPY.en.common.stores.appStoreHref;
 
 // Small UI strings that are not marketing copy.
 const UI = {
-  en: { you: 'You', them: 'Them', friend: 'Friend', live: 'Live', illustration: 'Illustration of a duel. Names and numbers are examples.', exercisesWon: 'Exercises won', boardLabel: 'Example duel score. You 3, Friend 2.', getApp: 'Get the app', menu: 'Main', devPill: 'In development', soon: 'Coming soon', free: 'Free', proTag: 'PRO', optional: 'Optional' },
-  sr: { you: 'Ti', them: 'On', friend: 'Prijatelj', live: 'Uživo', illustration: 'Ilustracija dvoboja. Imena i brojevi su primeri.', exercisesWon: 'Osvojene vežbe', boardLabel: 'Primer rezultata dvoboja. Ti 3, Prijatelj 2.', getApp: 'Preuzmi', menu: 'Glavni meni', devPill: 'U razvoju', soon: 'Uskoro', free: 'Besplatno', proTag: 'PRO', optional: 'Opciono' },
+  en: { you: 'You', them: 'Them', friend: 'Friend', live: 'Live', illustration: 'Illustration of a duel. Names and numbers are examples.', exercisesWon: 'Exercises won', boardLabel: 'Example duel score. You 3, Friend 2.', getApp: 'Get the app', menu: 'Main', devPill: 'In development', soon: 'Coming soon', free: 'Free', proTag: 'PRO', optional: 'Optional', demo: { title: 'Full body', duel: 'DUEL', ex1: 'Bench Press', ex1d: 'chest · pectoralis major', ex2: 'Cable Row', ex2d: 'back · latissimus', you: 'You', vs: 'VS', exercises: 'exercises', tied: 'Tied', notYet: 'Not done yet', weight: 'Weight (kg)', reps: 'Reps', rep: 'rep', done: 'Mark the set done', less: 'Less', more: 'More', win: 'You win {a}–{b}', lose: '{n} wins {a}–{b}', draw: 'A draw', dec: '.', phoneA: 'Your phone: you against Sam', phoneB: 'Sam\u2019s phone: Sam against Alex', hint: 'Try it: change the weight or tick a set. An example duel, the names and numbers are made up.', finish: 'Finish duel', finishHint: 'Complete at least one set to finish.', replay: 'Replay', tabA: 'Your phone', tabB: 'Sam\u2019s phone', label: 'Interactive demo of a duel on two phones' } },
+  sr: { you: 'Ti', them: 'On', friend: 'Prijatelj', live: 'Uživo', illustration: 'Ilustracija dvoboja. Imena i brojevi su primeri.', exercisesWon: 'Osvojene vežbe', boardLabel: 'Primer rezultata dvoboja. Ti 3, Prijatelj 2.', getApp: 'Preuzmi', menu: 'Glavni meni', devPill: 'U razvoju', soon: 'Uskoro', free: 'Besplatno', proTag: 'PRO', optional: 'Opciono', demo: { title: 'Ceo trening', duel: 'DVOBOJ', ex1: 'Bench Press', ex1d: 'grudi · pectoralis major', ex2: 'Cable Row', ex2d: 'leđa · latissimus', you: 'Ti', vs: 'VS', exercises: 'vežbe', tied: 'Nerešeno', notYet: 'Još nije gotovo', weight: 'Kilaža (kg)', reps: 'Ponavljanja', rep: 'ponavljanje', done: 'Označi seriju kao završenu', less: 'Manje', more: 'Više', win: 'Pobeđuješ {a}–{b}', lose: '{n} pobeđuje {a}–{b}', draw: 'Nerešeno', dec: ',', phoneA: 'Tvoj telefon: ti protiv Sama', phoneB: 'Samov telefon: Sam protiv Aleksa', hint: 'Probaj: promeni kilažu ili označi seriju. Primer dvoboja, imena i brojevi su izmišljeni.', finish: 'Završi dvoboj', finishHint: 'Završi bar jednu seriju da bi završio.', replay: 'Ponovo', tabA: 'Tvoj telefon', tabB: 'Samov telefon', label: 'Interaktivni demo dvoboja na dva telefona' } },
 };
 const LEGAL = {
   en: { privacy: '/privacy.html', terms: '/terms.html', support: '/support.html', del: '/delete-account.html' },
@@ -36,7 +41,7 @@ const sec = (copy, page, id) => copy[page].sections.find((s) => s.id === id);
 // ---------- pieces ----------
 function picture(id, lang, { w, eager = false, sizes } = {}) {
   const m = manifest[id];
-  if (!m) throw new Error(`image ${id} is not in assets/manifest.json`);
+  if (!m) throw new Error(`image ${id} is not in assets/img-index.json`);
   const widths = m.widths;
   const set = (ext) => widths.map((x) => `/assets/img/${id}-${x}.${ext} ${x}w`).join(', ');
   const mid = widths[Math.floor(widths.length / 2)];
@@ -49,7 +54,7 @@ function phone(id, lang, w, { eager = false, cls = '' } = {}) {
   const m = manifest[id];
   const mid = m.widths[Math.floor(m.widths.length / 2)];
   const f = m.files[mid];
-  return `<figure class="phone ${cls}" style="--w:${w};--ar:${f.width}/${f.height}">${picture(id, lang, { w, eager })}</figure>`;
+  return `<figure class="phone phone--full ${cls}" style="${w ? `--w:${w};` : ''}--ar:${f.width}/${f.height}">${picture(id, lang, { w: w ?? 260, eager })}</figure>`;
 }
 const storeIos = (copy) => `<a class="store store--ios" href="${esc(APP_STORE)}" rel="noopener">${icons.apple}<span><small>${esc(copy.common.stores.appStoreLabel.split(' ').slice(0, 3).join(' '))}</small>App Store</span></a>`;
 const storeAnd = (copy, lang) => `<span class="store store--and" aria-disabled="true">${icons.play}<span><small>Android</small>${esc(UI[lang].soon)}</span></span>`;
@@ -88,7 +93,6 @@ function head(lang, page) {
   const og = `${ORIGIN}/assets/og-${page}-${lang}.jpg`;
   const ogAlt = lang === 'sr' ? 'LiftDuels: dnevnik treninga sa dvobojima snage' : 'LiftDuels: workout tracker with strength duels';
   const en = ORIGIN + PAGES[page].en, sr = ORIGIN + PAGES[page].sr;
-  const heroPreload = page === 'landing' ? (() => { const id = images.landing.hero; const m = manifest[id]; return `<link rel="preload" as="image" type="image/avif" href="/assets/img/${id}-${m.widths[1]}.avif" imagesrcset="${m.widths.map((x) => `/assets/img/${id}-${x}.avif ${x}w`).join(', ')}" imagesizes="300px">`; })() : '';
   return `<!doctype html>
 <html lang="${htmlLang}">
 <head>
@@ -123,8 +127,7 @@ ${page === 'landing' ? '<meta name="apple-itunes-app" content="app-id=6825331857
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-${heroPreload}
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=${CSS_V}">
 <script>document.documentElement.className+=' js'</script>
 ${structuredData(lang, page)}
 </head>`;
@@ -145,6 +148,16 @@ function structuredData(lang, page) {
 }
 
 // ---------- landing sections ----------
+// Fallback for the demo when JavaScript is off: a plain phone (the demo replaces it as soon as the script runs).
+function heroVisual(lang) {
+  return phone(images.landing.hero, lang, 300, { eager: true, cls: 'phone--float' });
+}
+function demoMarkup(lang) {
+  const u = UI[lang].demo;
+  const data = esc(JSON.stringify(u));
+  return `<div class="demo" data-demo data-show="A" data-i18n="${data}" role="region" aria-label="${esc(u.label)}"><div class="demo__stage"><noscript>${heroVisual(lang)}</noscript></div>
+<div class="demo__bar"><div class="demo__tabs" role="group"><button type="button" data-view="A" aria-pressed="true">${esc(u.tabA)}</button><button type="button" data-view="B" aria-pressed="false">${esc(u.tabB)}</button></div><p>${esc(u.hint)}</p><button type="button" class="btn btn--ghost demo__replay" data-replay>${esc(u.replay)}</button></div></div>`;
+}
 function hero(lang) {
   const copy = COPY[lang], s = sec(copy, 'landing', 'hero'), u = UI[lang];
   const parts = s.headline.split(/(?<=\.)\s+/);
@@ -152,11 +165,9 @@ function hero(lang) {
   return `<section class="hero"><div class="wrap hero__grid"><div class="hero__txt">
 <h1>${parts.map((p, i) => `<span${cls[i] ? ` class="${cls[i]}"` : ''}>${esc(p)}</span>`).join(' ')}</h1>
 <p class="hero__lead">${esc(s.eyebrow.replace(/\.$/, ''))}. ${esc(s.subhead)}</p>${stores(copy, lang)}<p class="muted" style="margin-top:var(--s-4);font-size:.9375rem">${esc(s.proofLine)}</p></div>
-<div class="stage"><div class="stage__you" aria-hidden="true"></div><div class="stage__them" aria-hidden="true"></div>
-<span class="stage__tag stage__tag--you" aria-hidden="true">${esc(u.you)}</span><span class="stage__tag stage__tag--them" aria-hidden="true">${esc(u.them)}</span>
-${phone(images.landing.hero, lang, 300, { eager: true, cls: 'phone--float' })}</div></div></section>`;
+<div class="stage">${demoMarkup(lang)}</div></div></section>`;
 }
-const tagline = (lang) => `<section class="tagline"><div class="wrap"><p>${esc(sec(COPY[lang], 'landing', 'tagline').headline)}</p></div></section>`;
+const tagline = (lang) => `<section class="tagline"><div class="wrap tagline__grid"><p>${esc(sec(COPY[lang], 'landing', 'tagline').headline)}</p><div class="tagline__vis" aria-hidden="false">${images.landing.tagline.map((id) => phone(id, lang, 190)).join('')}</div></div></section>`;
 const head2 = (s) => `<div class="sec__head rv"><h2>${esc(s.headline)}</h2>${s.subhead ? `<p>${esc(s.subhead)}</p>` : ''}</div>`;
 
 function howItWorks(lang) {
@@ -167,15 +178,11 @@ function howItWorks(lang) {
 
 function features(lang) {
   const s = sec(COPY[lang], 'landing', 'features');
-  let rows = '', more = '', n = 0;
-  s.cards.forEach((c, i) => {
+  const cards = s.cards.map((c, i) => {
     const img = images.landing.features[String(i)];
-    if (img) {
-      const flip = n++ % 2 === 1;
-      rows += `<div class="row${flip ? ' row--flip' : ''} rv"><div class="row__txt"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div><div class="row__vis">${phone(img, lang, 300)}</div></div>`;
-    } else more += `<article class="rv"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`;
-  });
-  return `<section class="sec sec--alt" id="features"><div class="wrap">${head2(s)}${rows}<div class="more">${more}</div></div></section>`;
+    return `<article class="rv" style="--i:${i % 3}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${img ? phone(img, lang, 240) : ''}</article>`;
+  }).join('');
+  return `<section class="sec sec--alt" id="features"><div class="wrap">${head2(s)}<div class="prog prog--3">${cards}</div></div></section>`;
 }
 
 function duels(lang) {
@@ -188,15 +195,25 @@ function duels(lang) {
 <div class="duels__vis rv">${phone(images.landing.duels, lang, 280)}</div></div></div></section>`;
 }
 
+const ROSTER = ['Moko', 'Bubba', 'Rocco', 'Ziggy', 'Bruno', 'Tank'];
+function coach(lang) {
+  const s = sec(COPY[lang], 'landing', 'coach');
+  const title = (c) => `${esc(c.title)}${c.tag ? ` <span class="pill">${esc(c.tag)}</span>` : ''}`;
+  const roster = ROSTER.map((n) => `<li><img src="/assets/mascot/${n.toLowerCase()}.webp" width="120" height="120" alt="" loading="lazy" decoding="async"><span>${n}</span></li>`).join('');
+  const withShot = s.cards.map((c, i) => [c, images.landing.coach[String(i)]]).filter(([, id]) => id);
+  const plain = s.cards.filter((_, i) => !images.landing.coach[String(i)]);
+  const cards = withShot.map(([c, id], i) => `<article class="rv" style="--i:${i}"><div class="prog__txt"><h3>${title(c)}</h3><p>${esc(c.text)}</p></div>${phone(id, lang, 240)}</article>`).join('');
+  const extra = plain.map((c) => `<article class="coach__next rv"><h3>${title(c)}</h3><p>${esc(c.text)}</p></article>`).join('');
+  return `<section class="sec" id="coach"><div class="wrap">${head2(s)}<ul class="coach__roster rv" aria-label="${ROSTER.join(', ')}">${roster}</ul><div class="prog prog--3 prog--top">${cards}</div>${extra}</div></section>`;
+}
+
 function progress(lang) {
   const s = sec(COPY[lang], 'landing', 'progress');
-  let cards = '', more = '';
-  s.cards.forEach((c, i) => {
+  const cards = s.cards.map((c, i) => {
     const img = images.landing.progress[String(i)];
-    if (img) cards += `<article class="rv" style="--i:${i}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${phone(img, lang, 220)}</article>`;
-    else more += `<article class="rv"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`;
-  });
-  return `<section class="sec" id="progress"><div class="wrap">${head2(s)}<div class="prog">${cards}</div>${more ? `<div class="more">${more}</div>` : ''}</div></section>`;
+    return `<article class="rv" style="--i:${i % 2}"><div class="prog__txt"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>${img ? phone(img, lang, 170) : ''}</article>`;
+  }).join('');
+  return `<section class="sec" id="progress"><div class="wrap">${head2(s)}<div class="prog prog--wide">${cards}</div></div></section>`;
 }
 
 function pro(lang) {
@@ -227,8 +244,9 @@ function gymsPage(lang) {
   const h = sec(copy, 'gyms', 'hero'), w = sec(copy, 'gyms', 'what-works-now'), d = sec(copy, 'gyms', 'in-development'), p = sec(copy, 'gyms', 'pilot');
   const st = sec(copy, 'gyms', 'steps'), ask = sec(copy, 'gyms', 'ask'), ct = sec(copy, 'gyms', 'contact');
   const g = images.gyms;
-  const cover = `<section class="slide cover"><div class="wrap cover__grid"><div class="cover__txt"><h1>${esc(h.headline)}</h1><p class="sub">${esc(h.subhead)}</p><p class="cover__line you-t">${esc(h.proofLine)}</p><a class="btn" href="${esc(h.cta.href)}">${esc(h.cta.label)}</a></div>
-<div class="fan" aria-label="${esc(alts[g.fan[1]][lang])}">${g.fan.map((id, i) => phone(id, lang, i === 1 ? 260 : 210, { eager: i === 1 })).join('')}</div></div></section>`;
+  const mail = `mailto:${esc(copy.common.footer.contactEmail)}`;
+  const cover = `<section class="slide cover"><div class="wrap cover__grid"><div class="cover__txt"><h1>${esc(h.headline)}</h1><p class="sub">${esc(h.subhead)}</p><p class="cover__line you-t">${esc(h.proofLine)}</p><a class="btn" href="${esc(h.cta.href)}">${esc(h.cta.label)}</a><p class="cover__mail">${esc(h.emailPrefix)} <a href="${mail}">${esc(copy.common.footer.contactEmail)}</a></p><ul class="cover__chips">${h.chips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+<div class="cover__demo">${demoMarkup(lang)}</div></div></section>`;
   const works = `<section class="slide slide--alt" id="works"><div class="wrap"><h2>${esc(w.headline)}</h2><p class="sub">${esc(w.subhead)}</p><div class="cards cards--3">${w.cards.map((c, i) => `<article class="card rv" style="--i:${i}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join('')}</div>
 <div class="minis" aria-hidden="false">${g.minis.map((id) => phone(id, lang, 170)).join('')}</div></div></section>`;
   const dev = `<section class="slide devband" id="in-development"><div class="wrap"><span class="pill tag">${esc(u.devPill)}</span><h2>${esc(d.headline)}</h2><p class="sub">${esc(d.subhead)}</p><div class="cards">${d.cards.map((c, i) => `<article class="card card--dev rv" style="--i:${i}"><span class="pill">${esc(c.tag ?? u.devPill)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join('')}</div></div></section>`;
@@ -242,7 +260,7 @@ function gymsPage(lang) {
 // ---------- write ----------
 function page(lang, which) {
   const body = which === 'landing'
-    ? [hero(lang), duels(lang), howItWorks(lang), tagline(lang), features(lang), progress(lang), pro(lang), gymTeaser(lang), faq(lang), ctaBand(lang)].join('\n')
+    ? [hero(lang), duels(lang), coach(lang), howItWorks(lang), tagline(lang), features(lang), progress(lang), pro(lang), gymTeaser(lang), faq(lang), ctaBand(lang)].join('\n')
     : gymsPage(lang);
   return `${head(lang, which)}
 <body>
@@ -252,7 +270,8 @@ ${nav(lang, which)}
 ${body}
 </main>
 ${footer(lang)}
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v=${JS_V}" defer></script>
+${`<script src="/js/duel-demo.js?v=${ver('js/duel-demo.js')}" defer></script>`}
 </body>
 </html>
 `;
@@ -264,12 +283,20 @@ out('gyms/index.html', page('en', 'gyms'));
 out('sr/gyms/index.html', page('sr', 'gyms'));
 
 const today = new Date().toISOString().slice(0, 10);
+// lastmod is the date the content last changed (last commit touching it, or today when it has uncommitted changes), not the build date.
+const gitDate = (paths) => {
+  try {
+    if (execSync(`git status --porcelain -- ${paths}`, { cwd: root }).toString().trim()) return today;
+    return execSync(`git log -1 --format=%cs -- ${paths}`, { cwd: root }).toString().trim() || today;
+  } catch { return today; }
+};
+const SITE_DATE = gitDate('site js css assets/img assets/mascot');
 const alt = (k) => ['en', 'sr', 'x-default'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN + PAGES[k][l === 'sr' ? 'sr' : 'en']}"/>`).join('');
 const legal = ['/privacy.html', '/terms.html', '/support.html', '/delete-account.html', '/sr/privacy.html', '/sr/terms.html', '/sr/support.html', '/sr/delete-account.html'];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['landing', 'gyms'].flatMap((k) => ['en', 'sr'].map((l) => `<url><loc>${ORIGIN + PAGES[k][l]}</loc><lastmod>${today}</lastmod>${alt(k)}</url>`)).join('\n')}
-${legal.map((p) => `<url><loc>${ORIGIN + p}</loc></url>`).join('\n')}
+${['landing', 'gyms'].flatMap((k) => ['en', 'sr'].map((l) => `<url><loc>${ORIGIN + PAGES[k][l]}</loc><lastmod>${SITE_DATE}</lastmod>${alt(k)}</url>`)).join('\n')}
+${legal.map((p) => `<url><loc>${ORIGIN + p}</loc><lastmod>${gitDate(p.slice(1))}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 out('robots.txt', `User-agent: *
@@ -281,7 +308,7 @@ Sitemap: ${ORIGIN}/sitemap.xml
 `);
 out('llms.txt', `# LiftDuels
 
-> LiftDuels is a workout tracker for the gym with strength duels: you log sets, reps and weight (offline too), then challenge a friend to the same workout and the score changes set by set. Free to use, optional PRO. On the iOS App Store now, Android coming soon. For ages 16 and over.
+> LiftDuels is a workout tracker for the gym with strength duels: you log sets, reps and weight (offline too), then challenge a friend to the same workout and the score changes set by set. It also has a workout coach (a character on the workout screen, with AI questions in PRO), Apple Health on iPhone, and import from Hevy, Strong and Liftoff. Free to use, optional PRO. On the iOS App Store now, Android coming soon. For ages 16 and over.
 
 ## Pages
 - [Home](${ORIGIN}/): what LiftDuels does, how a duel works, PRO, FAQ
@@ -295,3 +322,31 @@ out('llms.txt', `# LiftDuels
 ## Contact
 support@liftduels.app
 `);
+
+// 404.html: GitHub Pages serves it for unknown URLs. Not indexed, no language switch (the visitor could be on any page).
+{
+  const c = COPY.en.common;
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | LiftDuels</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0F10">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=${CSS_V}">
+</head>
+<body>
+<header class="wrap nav"><a class="brand" href="/" aria-label="LiftDuels">${mark('', 44)}LiftDuels</a></header>
+<main id="main"><section class="sec nf"><div class="wrap"><h1>This page does not exist.</h1><p>The link may be old or mistyped. Here is where to go next.</p><p class="nf__cta"><a class="btn" href="/">Back to LiftDuels</a><a class="btn btn--ghost" href="/gyms/">For gyms</a></p></div></section></main>
+${footer('en')}
+</body>
+</html>
+`;
+  out('404.html', html);
+}

@@ -50,5 +50,33 @@
   "monthly-history": {
     "en": "Monthly training calendar with the days you trained highlighted.",
     "sr": "Mesečni kalendar treninga sa istaknutim danima kada si trenirao."
+  },
+  "coach-picker": {
+    "en": "Coach settings with six characters to choose from and three levels of how much it talks.",
+    "sr": "Podešavanja trenera sa šest likova za izbor i tri nivoa pričanja."
+  },
+  "coach-workout": {
+    "en": "A workout with the coach, a gorilla, in the corner and a speech bubble with a tip and an Ask a question button.",
+    "sr": "Trening sa trenerom, gorilom, u uglu i oblačićem sa savetom i dugmetom Postavi pitanje."
+  },
+  "ask-coach": {
+    "en": "Ask your coach: a question about a taken machine, an answer from your own sets and a suggested exercise.",
+    "sr": "Pitaj trenera: pitanje o zauzetoj spravi, odgovor iz tvojih serija i predložena vežba."
+  },
+  "apple-health": {
+    "en": "Apple Health settings with switches to save workouts and body weight and to read body weight.",
+    "sr": "Podešavanja Apple Health-a sa prekidačima za upis treninga i telesne težine i čitanje telesne težine."
+  },
+  "import-workouts": {
+    "en": "Import workouts: choose Hevy, Strong, Liftoff or a LiftDuels CSV.",
+    "sr": "Uvoz treninga: izaberi Hevy, Strong, Liftoff ili LiftDuels CSV."
+  },
+  "units": {
+    "en": "Language and units settings with a switch between metric and imperial.",
+    "sr": "Podešavanja jezika i jedinica sa prekidačem između metričkog i imperijalnog sistema."
+  },
+  "weight-stats": {
+    "en": "Body weight statistics with the current weight, a trend chart over time and totals.",
+    "sr": "Statistika telesne težine sa trenutnom težinom, grafikonom trenda kroz vreme i zbirom."
   }
 }

@@ -52,7 +52,7 @@
       "title": "LiftDuels: Workout Tracker and Strength Duels",
       "description": "A fast gym log you can use offline. Log sets in seconds, then challenge a friend to a strength duel and watch the score change set by set.",
       "ogTitle": "LiftDuels: log your workout, challenge a friend",
-      "ogDescription": "Same workout. Two phones. One winner. A fast gym log with live strength duels, streaks, challenges and a muscle recovery map.",
+      "ogDescription": "Same workout. Two phones. One winner. A fast gym log with live strength duels, a workout coach, streaks, challenges and a muscle recovery map.",
       "twitterTitle": "LiftDuels: workout tracker with strength duels",
       "twitterDescription": "Log every set in seconds. Challenge a friend to the same workout and see who wins."
     },
@@ -144,10 +144,16 @@
             "alt": "Exercise statistics with best sets and records."
           },
           {
-            "title": "Widgets on your home screen",
-            "text": "Streak, this week and this month, one glance away without opening the app.",
-            "screenshot": "streaks",
-            "alt": "Streak card showing days in a row, best streak and points."
+            "title": "Apple Health",
+            "text": "On iPhone, LiftDuels can save finished workouts and duels, and your body weight, to Apple Health, and read your weigh-ins into the weight history. Every switch is off until you turn it on."
+          },
+          {
+            "title": "Import and export",
+            "text": "Bring your history from the CSV exports of Hevy, Strong and Liftoff, with a preview, a unit check and no duplicates. Export all your workouts as a CSV any time. Imported workouts are private and earn no points."
+          },
+          {
+            "title": "Kilograms or pounds",
+            "text": "Switch the whole app between kg, km and km/h and lb, mi and mph. Weights, cardio, body weight, statistics, suggestions and duels follow your choice, and two friends in a duel can use different units."
           }
         ]
       },
@@ -172,6 +178,31 @@
           "screenshot": "active-duel",
           "alt": "Live duel: You versus a friend, the score 0 to 1, and the friend's logged sets under each of yours."
         }
+      },
+      {
+        "id": "coach",
+        "eyebrow": "Your coach",
+        "headline": "A coach that trains with you",
+        "subhead": "A small character floats on your workout screen, greets you, cheers your records and notices when your reps drop. Pick one of six.",
+        "cards": [
+          {
+            "title": "Cheers and tips, no internet needed",
+            "text": "Moko, Bubba, Rocco, Ziggy, Bruno or Tank. They celebrate records and better sets, notice a drop of reps at the same weight, remind you to get going after a long break and say when the lead changes in a duel. The messages are ready made, so it works offline."
+          },
+          {
+            "title": "Quiet by choice",
+            "text": "Three talk levels: Chatty, Only when I tap and Off. Even in Chatty it keeps its distance, with a pause between messages and a cap per workout. Drag it to either edge of the screen."
+          },
+          {
+            "title": "What to do next",
+            "text": "After you finish an exercise the coach proposes the next one from your muscle fatigue: an open exercise to jump to or, when none is left, exercises you often do that you can add with a tap."
+          },
+          {
+            "title": "Ask your coach",
+            "tag": "PRO",
+            "text": "During a workout, ask what to swap, what to do next or how to fit the session into less time. Answers come from your own sets, and a suggested exercise is added with a tap and can be undone. 20 questions a day, in workouts only."
+          }
+        ]
       },
       {
         "id": "progress",
@@ -221,6 +252,7 @@
             "title": "Free",
             "bullets": [
               "Workout log, plans, rest timer and cardio",
+              "A coach on your workout screen, with six characters to choose from",
               "Accept duels and start one a week",
               "Streak, points and challenges",
               "Muscle map, live fatigue meters and weekly report",
@@ -230,6 +262,7 @@
           {
             "title": "PRO",
             "bullets": [
+              "Ask your coach, with answers from your own sets",
               "Unlimited duels",
               "All exercises of every ready made program",
               "AI workout plans and an AI weekly review",
@@ -287,6 +320,18 @@
             "a": "Not yet. The Android app is in closed testing and is coming soon. We have no release date to share. The iOS app is on the App Store now."
           },
           {
+            "q": "Can I move my history from another app?",
+            "a": "Yes, from Hevy, Strong and Liftoff. In Settings, Import and export, choose the CSV file you exported from that app and check the preview. Imported workouts are private and do not earn points or a streak. You can also export all your LiftDuels workouts as a CSV. LiftDuels is not affiliated with those apps."
+          },
+          {
+            "q": "Does LiftDuels work with Apple Health?",
+            "a": "On iPhone, yes. In Settings, Apple Health you can save finished workouts and duels and your body weight to Health, and read body weight into your weight history. All three switches are off until you turn them on, and Health data is never sent to analytics or to the AI. There is no Android version of this yet."
+          },
+          {
+            "q": "Is the coach an AI?",
+            "a": "The character on your workout screen is not: its messages are ready made and it works offline. Only Ask your coach, a PRO feature, uses AI. It sends your training data, not your name or body weight, to our AI provider after you agree in the app. It gives training suggestions, not medical advice."
+          },
+          {
             "q": "Does LiftDuels suggest what weight to lift?",
             "a": "Yes. It suggests weight and reps from your own history. Suggestions are only advice: they never change a plan or a workout by themselves. LiftDuels is for training and fitness, not medical advice."
           },
@@ -301,6 +346,10 @@
           {
             "q": "Can my gym use LiftDuels?",
             "a": "Yes. We offer gyms a free 30 day pilot. See the gym page, or email support@liftduels.app."
+          },
+          {
+            "q": "How do I report or block someone?",
+            "a": "Open the person or their workout on the Wall or in a duel and choose Report or Block. Blocking ends the friendship and any open duels between you. See the Support page for details."
           }
         ]
       },
@@ -337,13 +386,19 @@
         "subhead": "LiftDuels is a workout log where friends challenge each other to the same workout. We offer a free 30 day pilot at your gym, or at the locations you choose.",
         "cta": {
           "label": "Book a 15 minute call",
-          "href": "mailto:support@liftduels.app?subject=LiftDuels%20gym%20pilot"
+          "href": "mailto:support@liftduels.app?subject=LiftDuels%20gym%20pilot&body=Gym name:%0D%0ACity and number of locations:%0D%0AA good time for a 15 minute call:%0D%0A"
         },
         "proofLine": "Free pilot. Ends after 30 days if it does not work for you.",
         "image": {
           "screenshot": "active-duel",
           "alt": "LiftDuels duel screen with two members training the same workout."
-        }
+        },
+        "chips": [
+          "30 days of PRO for your members",
+          "A QR code and gym code per location",
+          "Duel of the week for your Instagram"
+        ],
+        "emailPrefix": "Prefer email?"
       },
       {
         "id": "what-works-now",
@@ -477,7 +532,7 @@
         "subhead": "Write to us and we will agree which locations join the pilot.",
         "cta": {
           "label": "Email support@liftduels.app",
-          "href": "mailto:support@liftduels.app?subject=LiftDuels%20gym%20pilot"
+          "href": "mailto:support@liftduels.app?subject=LiftDuels%20gym%20pilot&body=Gym name:%0D%0ACity and number of locations:%0D%0AA good time for a 15 minute call:%0D%0A"
         },
         "note": "LiftDuels is on the App Store for iOS. The Android app is coming soon.",
         "backLink": {

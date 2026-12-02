@@ -7,21 +7,36 @@
       "duel"
     ],
     "features": {
-      "0": "active-workout-2",
+      "0": "active-workout",
       "1": "plan-with-ai",
-      "4": "exercises-statitstics"
+      "2": "active-workout-2",
+      "3": "active-duel",
+      "4": "exercises-statitstics",
+      "5": "apple-health",
+      "6": "import-workouts",
+      "7": "units"
     },
     "duels": "img_6553",
     "progress": {
       "0": "streaks",
       "1": "img_6550",
       "2": "muscle-new",
-      "3": "weekly-report"
-    }
+      "3": "weekly-report",
+      "4": "weight-stats"
+    },
+    "coach": {
+      "0": "coach-workout",
+      "1": "coach-picker",
+      "3": "ask-coach"
+    },
+    "tagline": [
+      "active-workout",
+      "duel",
+      "active-duel"
+    ]
   },
   "gyms": {
     "fan": [
-      "muscle-new",
       "active-duel",
       "weekly-report"
     ],

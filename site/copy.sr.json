@@ -52,7 +52,7 @@
       "title": "LiftDuels: dnevnik treninga i dvoboji snage",
       "description": "Brz dnevnik treninga koji radi i bez interneta. Beleži serije za nekoliko sekundi, pa izazovi prijatelja na dvoboj i prati rezultat seriju po seriju.",
       "ogTitle": "LiftDuels: beleži trening, izazovi prijatelja",
-      "ogDescription": "Isti trening. Dva telefona. Jedan pobednik. Brz dnevnik treninga sa dvobojima uživo, streakom, izazovima i mapom oporavka mišića.",
+      "ogDescription": "Isti trening. Dva telefona. Jedan pobednik. Brz dnevnik treninga sa dvobojima uživo, trenerom, streakom, izazovima i mapom oporavka mišića.",
       "twitterTitle": "LiftDuels: aplikacija za praćenje treninga sa dvobojima",
       "twitterDescription": "Beleži svaku seriju za nekoliko sekundi. Izazovi prijatelja na isti trening i vidi ko pobeđuje."
     },
@@ -144,10 +144,16 @@
             "alt": "Statistika vežbe sa najboljim serijama i rekordima."
           },
           {
-            "title": "Widgeti na početnom ekranu",
-            "text": "Streak, ova nedelja i ovaj mesec, na jedan pogled bez otvaranja aplikacije.",
-            "screenshot": "streaks",
-            "alt": "Kartica streaka sa brojem dana zaredom, najboljim nizom i poenima."
+            "title": "Apple Health",
+            "text": "Na iPhone-u LiftDuels može da upiše završene treninge i dvoboje i tvoju telesnu težinu u Apple Health i da pročita tvoja merenja u istoriju težine. Svaki prekidač je isključen dok ga ne uključiš."
+          },
+          {
+            "title": "Uvoz i izvoz",
+            "text": "Prenesi istoriju iz CSV izvoza aplikacija Hevy, Strong i Liftoff, sa pregledom, proverom jedinica i bez duplikata. Izvezi sve treninge kao CSV kad god hoćeš. Uvezeni treninzi su privatni i ne donose poene."
+          },
+          {
+            "title": "Kilogrami ili funte",
+            "text": "Prebaci celu aplikaciju između kg, km i km/h i lb, mi i mph. Kilaže, kardio, telesna težina, statistika, predlozi i dvoboji prate tvoj izbor, a dvoje prijatelja u dvoboju mogu da koriste različite jedinice."
           }
         ]
       },
@@ -172,6 +178,31 @@
           "screenshot": "active-duel",
           "alt": "Dvoboj uživo: ti protiv prijatelja, rezultat 0 prema 1 i serije prijatelja ispod svake tvoje."
         }
+      },
+      {
+        "id": "coach",
+        "eyebrow": "Tvoj trener",
+        "headline": "Trener koji trenira s tobom",
+        "subhead": "Mali lik lebdi na ekranu treninga, pozdravi te, slavi tvoje rekorde i primeti kad ti padnu ponavljanja. Izaberi jednog od šest.",
+        "cards": [
+          {
+            "title": "Bodrenje i saveti, bez interneta",
+            "text": "Moko, Bubba, Rocco, Ziggy, Bruno ili Tank. Slave rekorde i bolje serije, primete pad ponavljanja sa istom kilažom, podsete te da kreneš posle duže pauze i jave kad se promeni vođstvo u dvoboju. Poruke su gotove, pa radi i bez interneta."
+          },
+          {
+            "title": "Tih po tvom izboru",
+            "text": "Tri nivoa pričanja: Priča mnogo, Samo kad dodirnem i Isključeno. Čak i kad priča mnogo drži distancu, sa pauzom između poruka i ograničenjem po treningu. Prevuci ga na bilo koju ivicu ekrana."
+          },
+          {
+            "title": "Šta dalje",
+            "text": "Kad završiš vežbu, trener predloži sledeću na osnovu zamora mišića: otvorenu vežbu na koju možeš da skočiš ili, kad nijedna nije ostala, vežbe koje često radiš i koje dodaješ jednim dodirom."
+          },
+          {
+            "title": "Pitaj trenera",
+            "tag": "PRO",
+            "text": "Tokom treninga pitaj šta da zameniš, šta da radiš sledeće ili kako da stigneš za kraće vreme. Odgovori dolaze iz tvojih serija, a predložena vežba se dodaje jednim dodirom i može da se poništi. 20 pitanja dnevno, samo u treninzima."
+          }
+        ]
       },
       {
         "id": "progress",
@@ -221,6 +252,7 @@
             "title": "Besplatno",
             "bullets": [
               "Dnevnik treninga, planovi, tajmer odmora i kardio",
+              "Trener na ekranu treninga, sa šest likova za izbor",
               "Prihvatanje dvoboja i jedan pokrenut nedeljno",
               "Streak, poeni i izazovi",
               "Mapa mišića, merači zamora uživo i nedeljni izveštaj",
@@ -230,6 +262,7 @@
           {
             "title": "PRO",
             "bullets": [
+              "Pitaj trenera, sa odgovorima iz tvojih serija",
               "Neograničeni dvoboji",
               "Sve vežbe svakog gotovog programa",
               "AI planovi treninga i AI nedeljni pregled",
@@ -287,6 +320,18 @@
             "a": "Još ne. Android aplikacija je u zatvorenom testiranju i stiže uskoro. Datum izlaska ne možemo da navedemo. iOS aplikacija je već na App Store-u."
           },
           {
+            "q": "Mogu li da prenesem istoriju iz druge aplikacije?",
+            "a": "Možeš, iz aplikacija Hevy, Strong i Liftoff. U Podešavanja, Uvoz i izvoz izaberi CSV fajl koji si izvezao iz te aplikacije i proveri pregled. Uvezeni treninzi su privatni i ne donose poene ni streak. Takođe možeš da izvezeš sve svoje LiftDuels treninge kao CSV. LiftDuels nije povezan sa tim aplikacijama."
+          },
+          {
+            "q": "Da li LiftDuels radi sa Apple Health-om?",
+            "a": "Na iPhone-u da. U Podešavanja, Apple Health možeš da upišeš završene treninge i dvoboje i telesnu težinu u Health i da pročitaš telesnu težinu u istoriju težine. Sva tri prekidača su isključena dok ih ne uključiš, a podaci iz Health-a se nikad ne šalju analitici ni AI-ju. Android verzije za ovo još nema."
+          },
+          {
+            "q": "Da li je trener veštačka inteligencija?",
+            "a": "Lik na ekranu treninga nije: njegove poruke su gotove i radi bez interneta. Samo Pitaj trenera, PRO funkcija, koristi AI. On našem AI provajderu šalje podatke o treningu, ne tvoje ime ni telesnu težinu, tek kad se složiš u aplikaciji. Daje predloge za trening, ne medicinski savet."
+          },
+          {
             "q": "Da li LiftDuels predlaže kolika da bude kilaža?",
             "a": "Da. Predlaže kilažu i ponavljanja na osnovu tvoje istorije. Predlozi su samo savet: nikad sami ne menjaju plan ni trening. LiftDuels služi za trening i kondiciju, a ne kao medicinski savet."
           },
@@ -301,6 +346,10 @@
           {
             "q": "Može li moja teretana da koristi LiftDuels?",
             "a": "Može. Teretanama nudimo besplatan pilot od 30 dana. Pogledaj stranicu za teretane ili piši na support@liftduels.app."
+          },
+          {
+            "q": "Kako da prijavim ili blokiram nekoga?",
+            "a": "Otvori osobu ili njen trening na Zidu ili u dvoboju i izaberi Prijavi ili Blokiraj. Blokiranje prekida prijateljstvo i sve otvorene dvoboje između vas. Detalje vidi na stranici Podrška."
           }
         ]
       },
@@ -337,13 +386,19 @@
         "subhead": "LiftDuels je dnevnik treninga u kom prijatelji izazivaju jedni druge na isti trening. Nudimo besplatan pilot od 30 dana u vašoj teretani ili na lokacijama koje izaberete.",
         "cta": {
           "label": "Zakaži razgovor od 15 minuta",
-          "href": "mailto:support@liftduels.app?subject=LiftDuels%20pilot%20za%20teretanu"
+          "href": "mailto:support@liftduels.app?subject=LiftDuels%20pilot%20za%20teretanu&body=Naziv teretane:%0D%0AGrad i broj lokacija:%0D%0AKad vam odgovara razgovor od 15 minuta:%0D%0A"
         },
         "proofLine": "Besplatan pilot. Završava se posle 30 dana ako ne daje rezultat.",
         "image": {
           "screenshot": "active-duel",
           "alt": "Ekran dvoboja u LiftDuels sa dva člana koji rade isti trening."
-        }
+        },
+        "chips": [
+          "30 dana PRO-a za vaše članove",
+          "QR kod i kod teretane po lokaciji",
+          "Dvoboj nedelje za vaš Instagram"
+        ],
+        "emailPrefix": "Radije mejlom?"
       },
       {
         "id": "what-works-now",
@@ -477,7 +532,7 @@
         "subhead": "Pišite nam pa dogovaramo koje lokacije ulaze u pilot.",
         "cta": {
           "label": "Piši na support@liftduels.app",
-          "href": "mailto:support@liftduels.app?subject=LiftDuels%20pilot%20za%20teretanu"
+          "href": "mailto:support@liftduels.app?subject=LiftDuels%20pilot%20za%20teretanu&body=Naziv teretane:%0D%0AGrad i broj lokacija:%0D%0AKad vam odgovara razgovor od 15 minuta:%0D%0A"
         },
         "note": "LiftDuels je na App Store-u za iOS. Android aplikacija stiže uskoro.",
         "backLink": {

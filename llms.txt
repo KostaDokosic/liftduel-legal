@@ -1,6 +1,6 @@
 # LiftDuels
 
-> LiftDuels is a workout tracker for the gym with strength duels: you log sets, reps and weight (offline too), then challenge a friend to the same workout and the score changes set by set. Free to use, optional PRO. On the iOS App Store now, Android coming soon. For ages 16 and over.
+> LiftDuels is a workout tracker for the gym with strength duels: you log sets, reps and weight (offline too), then challenge a friend to the same workout and the score changes set by set. It also has a workout coach (a character on the workout screen, with AI questions in PRO), Apple Health on iPhone, and import from Hevy, Strong and Liftoff. Free to use, optional PRO. On the iOS App Store now, Android coming soon. For ages 16 and over.
 
 ## Pages
 - [Home](https://liftduels.app/): what LiftDuels does, how a duel works, PRO, FAQ
