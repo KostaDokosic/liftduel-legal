@@ -39,6 +39,7 @@ const PAGES = { landing: { en: '/', sr: '/sr/' }, gyms: { en: '/gyms/', sr: '/sr
 //   hero.mp4 (+ hero.webm): the full demo, opens in a dialog from the Watch the demo button. Optional hero.en.vtt / hero.sr.vtt captions.
 const has = (p) => existsSync(join(root, p));
 const VIDEO = { loop: has('assets/video/hero-loop.mp4'), full: has('assets/video/hero.mp4') };
+const heroBase = (lang) => (has(`assets/video/hero.${lang}.mp4`) ? `hero.${lang}` : 'hero'); // hero.sr.mp4 for the Serbian page when it exists
 const sources = (base) => `${has(`assets/video/${base}.webm`) ? `<source src="/assets/video/${base}.webm" type="video/webm">` : ''}<source src="/assets/video/${base}.mp4" type="video/mp4">`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -163,12 +164,12 @@ function heroVisual(lang) {
 }
 function watchButton(lang) {
   if (!VIDEO.full) return '';
-  return `<a class="btn btn--ghost hero__watch" href="/assets/video/hero.mp4" data-video="demo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(UI[lang].watch)}</a>`;
+  return `<a class="btn btn--ghost hero__watch" href="/assets/video/${heroBase(lang)}.mp4" data-video="demo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(UI[lang].watch)}</a>`;
 }
 function videoDialog(lang) {
   if (!VIDEO.full) return '';
   const vtt = has(`assets/video/hero.${lang}.vtt`) ? `<track kind="captions" src="/assets/video/hero.${lang}.vtt" srclang="${lang === 'sr' ? 'sr-Latn' : 'en'}" label="${lang === 'sr' ? 'Srpski' : 'English'}" default>` : '';
-  return `<dialog class="vid" id="demo" aria-label="${esc(UI[lang].videoLabel)}"><button class="vid__x" type="button" aria-label="${esc(UI[lang].close)}">&times;</button><video controls playsinline preload="none">${sources('hero')}${vtt}</video></dialog>`;
+  return `<dialog class="vid" id="demo" aria-label="${esc(UI[lang].videoLabel)}"><button class="vid__x" type="button" aria-label="${esc(UI[lang].close)}">&times;</button><video controls playsinline preload="none">${sources(heroBase(lang))}${vtt}</video></dialog>`;
 }
 function hero(lang) {
   const copy = COPY[lang], s = sec(copy, 'landing', 'hero'), u = UI[lang];

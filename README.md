@@ -30,6 +30,6 @@ When the texts change in a way users must agree to again, bump `LEGAL_VERSION` i
 The landing page has a slot for a demo video. With no files in `assets/video/` nothing about video is shown. Add files and run `node scripts/build-site.mjs`:
 
 - `assets/video/hero-loop.mp4` (and `hero-loop.webm`): a silent loop of 6 to 12 seconds, vertical like a phone screen (540x1170), under about 1.5 MB. It plays in the hero phone while it is on screen, and never with reduced motion (the screenshot stays as the poster).
-- `assets/video/hero.mp4` (and `hero.webm`): the full demo. A "Watch the demo" button next to the store badges opens it in a dialog with controls and sound. Optional captions: `assets/video/hero.en.vtt`, `assets/video/hero.sr.vtt`.
+- `assets/video/hero.mp4` (and `hero.webm`): the full demo. A "Watch the demo" button next to the store badges opens it in a dialog with controls and sound. `assets/video/hero.sr.mp4` is used instead on the Serbian page when it exists. Optional captions: `assets/video/hero.en.vtt`, `assets/video/hero.sr.vtt`.
 
 Videos are served from this site, never from a third-party player, so the site keeps its no cookies, no trackers promise.
