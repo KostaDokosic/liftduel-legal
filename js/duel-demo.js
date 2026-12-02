@@ -125,12 +125,10 @@
   var stage = root.querySelector('.demo__stage');
   var phones = {};
   ['A', 'B'].forEach(function (side) {
-    var layers = '';
-    for (var i = 1; i <= 12; i++) layers += '<i style="--z:-' + i + '"></i>';
     var wrap = d.createElement('div');
     wrap.className = 'demo__phone demo__phone--' + side;
     wrap.setAttribute('data-side', side);
-    wrap.innerHTML = '<div class="demo__body">' + layers + '<div class="demo__front" role="group" aria-label="' + (side === 'A' ? T.phoneA : T.phoneB) + '"><div class="demo__scr"><div class="d-ui"></div></div></div></div>';
+    wrap.innerHTML = '<div class="demo__body"><div class="demo__front" role="group" aria-label="' + (side === 'A' ? T.phoneA : T.phoneB) + '"><div class="demo__scr"><div class="d-ui"></div></div></div></div>';
     stage.appendChild(wrap);
     phones[side] = { el: wrap, ui: wrap.querySelector('.d-ui'), scr: wrap.querySelector('.demo__scr') };
   });

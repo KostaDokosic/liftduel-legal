@@ -157,14 +157,9 @@ function structuredData(lang, page) {
 }
 
 // ---------- landing sections ----------
-// The hero phone is a small 3D object: stacked rounded layers behind the screen make the edge, CSS tilts it, site.js follows the pointer.
+// Fallback for the demo when JavaScript is off: a plain phone (the demo replaces it as soon as the script runs).
 function heroVisual(lang) {
-  const id = images.landing.hero, m = manifest[id], mid = m.widths[Math.floor(m.widths.length / 2)], f = m.files[mid];
-  const layers = Array.from({ length: 14 }, (_, i) => `<i style="--z:-${i + 1}"></i>`).join('');
-  const screen = VIDEO.loop
-    ? `<figure class="phone phone--full" style="--ar:${f.width}/${f.height}"><video class="hero__video" muted loop playsinline autoplay preload="metadata" poster="/assets/img/${id}-${mid}.webp" width="${f.width}" height="${f.height}" aria-label="${esc(alts[id]?.[lang] ?? '')}">${sources('hero-loop')}</video></figure>`
-    : phone(id, lang, null, { eager: true });
-  return `<div class="p3d"><div class="p3d__body" style="--ar:${f.width}/${f.height}">${layers}${screen}</div></div>`;
+  return phone(images.landing.hero, lang, 300, { eager: true, cls: 'phone--float' });
 }
 function demoMarkup(lang) {
   const u = UI[lang].demo;

@@ -37,21 +37,6 @@
     bio.observe(board);
   }
 
-  // The hero phone follows the pointer a little (only with a mouse and without reduced motion).
-  var body3d = d.querySelector('.p3d__body');
-  var heroEl = d.querySelector('.hero');
-  if (body3d && heroEl && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var base = { ry: parseFloat(getComputedStyle(body3d).getPropertyValue('--ry')) || -24, rx: parseFloat(getComputedStyle(body3d).getPropertyValue('--rx')) || 6 };
-    var raf = 0, tx = 0, ty = 0;
-    var apply = function () { raf = 0; body3d.style.setProperty('--ry', (base.ry + tx * 14) + 'deg'); body3d.style.setProperty('--rx', (base.rx - ty * 10) + 'deg'); };
-    heroEl.addEventListener('pointermove', function (ev) {
-      var r = heroEl.getBoundingClientRect();
-      tx = (ev.clientX - r.left) / r.width * 2 - 1; ty = (ev.clientY - r.top) / r.height * 2 - 1;
-      if (!raf) raf = requestAnimationFrame(apply);
-    });
-    heroEl.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
-  }
-
   // Optional demo video: the hero loop plays only while visible and never with reduced motion; the full video opens in a dialog.
   var loop = d.querySelector('.hero__video');
   if (loop) {

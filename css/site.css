@@ -504,30 +504,20 @@ p{text-wrap:pretty}
 .vid__x{position:absolute;top:var(--s-3);right:var(--s-3);z-index:1;width:44px;height:44px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:1.75rem;line-height:1;cursor:pointer}
 .vid__x:focus-visible{outline:2px solid var(--you-text);outline-offset:2px}
 
-/* ---------- hero: soft light and a 3D phone ---------- */
+/* ---------- hero: soft light behind the phones ---------- */
 .stage::before{content:"";position:absolute;inset:-8% -12% -4%;z-index:0;pointer-events:none;
   background:radial-gradient(closest-side at 28% 68%,rgba(255,112,40,.30),transparent 72%),radial-gradient(closest-side at 76% 26%,rgba(57,128,232,.30),transparent 72%)}
 .stage__you,.stage__them,.stage__tag{display:none}
-.p3d{position:relative;z-index:1;perspective:1800px;perspective-origin:50% 35%;display:grid;place-items:end center;margin-top:var(--s-7);filter:drop-shadow(0 36px 44px rgba(0,0,0,.55))}
-.p3d__body{--w:240;--ry:-16deg;--rx:5deg;--rz:1.5deg;position:relative;width:calc(var(--w) * 1px);max-width:100%;aspect-ratio:var(--ar);transform-style:preserve-3d;
-  transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));transition:transform .28s ease-out;will-change:transform}
-.p3d__body>i{position:absolute;inset:0;border-radius:calc(var(--w) * .13px);background:#262a30;border:6px solid #1d2025;transform:translateZ(calc(var(--z) * 1px))}
-.p3d__body>.phone{--w:inherit;--bezel:7px;position:relative;margin:0;width:100%;height:100%;transform:translateZ(1px);backface-visibility:hidden}
-@media (min-width:600px){.p3d__body{--w:270;--ry:-18deg;--rx:5deg}}
-@media (min-width:960px){.p3d__body{--w:300;--ry:-20deg;--rx:5deg}.stage{min-height:720px;padding-bottom:var(--s-8)}}
 
 /* ---------- hero: interactive duel on two phones (js/duel-demo.js) ---------- */
 .demo{position:relative;z-index:1;display:grid;justify-items:center;gap:var(--s-4);margin-top:var(--s-6)}
 .demo:not(.is-live) .demo__stage,.demo:not(.is-live) .demo__bar{display:none}
 .demo.is-live .demo__fallback{display:none}
-.demo__stage{display:flex;justify-content:center;align-items:flex-end;perspective:1800px;perspective-origin:50% 35%;filter:drop-shadow(0 34px 40px rgba(0,0,0,.55))}
-.demo__phone{--w:230;width:calc(var(--w) * 1px);max-width:62vw;margin-inline:-8px}
-.demo__phone--A{--ry:17deg;z-index:1}
-.demo__phone--B{--ry:-17deg;margin-bottom:var(--s-6)}
-.demo__body{position:relative;width:100%;aspect-ratio:1179/2406;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(var(--ry)) rotateZ(calc(var(--ry) / -12))}
-.demo__body>i{position:absolute;inset:0;border-radius:calc(var(--w) * .13px);background:#262a30;border:6px solid #1d2025;transform:translateZ(calc(var(--z) * 1px))}
-.demo__front{position:relative;width:100%;height:100%;border:7px solid var(--line);border-radius:calc(var(--w) * .13px);overflow:hidden;background:#0c0d12;transform:translateZ(1px);backface-visibility:hidden}
-.demo__scr{position:absolute;inset:0;overflow:hidden}
+.demo__stage{display:flex;justify-content:center;align-items:flex-end;gap:var(--s-4)}
+.demo__phone{--w:230;width:calc(var(--w) * 1px);max-width:62vw}
+.demo__phone--B{margin-bottom:var(--s-6)}
+.demo__body{position:relative;width:100%;aspect-ratio:1179/2406}
+.demo__front{position:relative;width:100%;height:100%;border:7px solid var(--line);border-radius:calc(var(--w) * .13px);overflow:hidden;background:#0c0d12;box-shadow:var(--float)}
 .demo__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s-3) var(--s-5);max-width:520px}
 .demo__bar p{color:var(--muted);font-size:.875rem;max-width:34ch;text-align:left}
 .demo__replay{min-height:40px;padding:var(--s-1) var(--s-4);font-size:.9375rem}
@@ -537,10 +527,10 @@ p{text-wrap:pretty}
 @media (max-width:759px){
   .demo__tabs{display:flex}
   .demo[data-show="A"] .demo__phone--B,.demo[data-show="B"] .demo__phone--A{display:none}
-  .demo__phone{--w:270;margin-inline:0}
-  .demo__phone--A{--ry:12deg}.demo__phone--B{--ry:-12deg;margin-bottom:0}
+  .demo__phone{--w:270}
+  .demo__phone--B{margin-bottom:0}
 }
-@media (min-width:960px){.demo__phone{--w:250}}
+@media (min-width:960px){.demo__phone{--w:245}}
 /* the screen is drawn at 340 px wide, like the app, then scaled to the frame */
 .d-ui{position:absolute;left:0;top:0;width:340px;height:694px;transform-origin:0 0;transform:scale(var(--k,.63));padding:42px 10px 10px;display:flex;flex-direction:column;gap:10px;background:#0c0d12;color:#f6f6f2;font-size:14px;line-height:1.2}
 .d-ui button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
