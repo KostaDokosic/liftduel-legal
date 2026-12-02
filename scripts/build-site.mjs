@@ -4,7 +4,7 @@
 // Writes: index.html, sr/index.html, gyms/index.html, sr/gyms/index.html, sitemap.xml, robots.txt, llms.txt
 // Source: site/copy.en.json, site/copy.sr.json (texts), site/images.json (which screen goes where), site/alts.json (alt texts),
 //         site/jsonld.json (structured data), assets/img-index.json (image sizes). Edit those, not the generated HTML.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,22 +25,14 @@ const APP_STORE = COPY.en.common.stores.appStoreHref;
 
 // Small UI strings that are not marketing copy.
 const UI = {
-  en: { you: 'You', them: 'Them', friend: 'Friend', live: 'Live', illustration: 'Illustration of a duel. Names and numbers are examples.', exercisesWon: 'Exercises won', boardLabel: 'Example duel score. You 3, Friend 2.', getApp: 'Get the app', menu: 'Main', devPill: 'In development', soon: 'Coming soon', free: 'Free', proTag: 'PRO', optional: 'Optional', watch: 'Watch the demo', close: 'Close the video', videoLabel: 'LiftDuels demo video', demo: { title: 'Full body', duel: 'DUEL', ex1: 'Bench Press', ex1d: 'chest · pectoralis major', ex2: 'Cable Row', ex2d: 'back · latissimus', you: 'You', vs: 'VS', exercises: 'exercises', tied: 'Tied', notYet: 'Not done yet', weight: 'Weight (kg)', reps: 'Reps', rep: 'rep', done: 'Mark the set done', less: 'Less', more: 'More', win: 'You win {a}–{b}', lose: '{n} wins {a}–{b}', draw: 'A draw', dec: '.', phoneA: 'Your phone: you against Sam', phoneB: 'Sam\u2019s phone: Sam against Alex', hint: 'Try it: change the weight or tick a set. An example duel, the names and numbers are made up.', finish: 'Finish duel', finishHint: 'Complete at least one set to finish.', replay: 'Replay', tabA: 'Your phone', tabB: 'Sam\u2019s phone', label: 'Interactive demo of a duel on two phones' } },
-  sr: { you: 'Ti', them: 'On', friend: 'Prijatelj', live: 'Uživo', illustration: 'Ilustracija dvoboja. Imena i brojevi su primeri.', exercisesWon: 'Osvojene vežbe', boardLabel: 'Primer rezultata dvoboja. Ti 3, Prijatelj 2.', getApp: 'Preuzmi', menu: 'Glavni meni', devPill: 'U razvoju', soon: 'Uskoro', free: 'Besplatno', proTag: 'PRO', optional: 'Opciono', watch: 'Pogledaj video', close: 'Zatvori video', videoLabel: 'LiftDuels video prezentacija', demo: { title: 'Ceo trening', duel: 'DVOBOJ', ex1: 'Bench Press', ex1d: 'grudi · pectoralis major', ex2: 'Cable Row', ex2d: 'leđa · latissimus', you: 'Ti', vs: 'VS', exercises: 'vežbe', tied: 'Nerešeno', notYet: 'Još nije gotovo', weight: 'Kilaža (kg)', reps: 'Ponavljanja', rep: 'ponavljanje', done: 'Označi seriju kao završenu', less: 'Manje', more: 'Više', win: 'Pobeđuješ {a}–{b}', lose: '{n} pobeđuje {a}–{b}', draw: 'Nerešeno', dec: ',', phoneA: 'Tvoj telefon: ti protiv Sama', phoneB: 'Samov telefon: Sam protiv Aleksa', hint: 'Probaj: promeni kilažu ili označi seriju. Primer dvoboja, imena i brojevi su izmišljeni.', finish: 'Završi dvoboj', finishHint: 'Završi bar jednu seriju da bi završio.', replay: 'Ponovo', tabA: 'Tvoj telefon', tabB: 'Samov telefon', label: 'Interaktivni demo dvoboja na dva telefona' } },
+  en: { you: 'You', them: 'Them', friend: 'Friend', live: 'Live', illustration: 'Illustration of a duel. Names and numbers are examples.', exercisesWon: 'Exercises won', boardLabel: 'Example duel score. You 3, Friend 2.', getApp: 'Get the app', menu: 'Main', devPill: 'In development', soon: 'Coming soon', free: 'Free', proTag: 'PRO', optional: 'Optional', demo: { title: 'Full body', duel: 'DUEL', ex1: 'Bench Press', ex1d: 'chest · pectoralis major', ex2: 'Cable Row', ex2d: 'back · latissimus', you: 'You', vs: 'VS', exercises: 'exercises', tied: 'Tied', notYet: 'Not done yet', weight: 'Weight (kg)', reps: 'Reps', rep: 'rep', done: 'Mark the set done', less: 'Less', more: 'More', win: 'You win {a}–{b}', lose: '{n} wins {a}–{b}', draw: 'A draw', dec: '.', phoneA: 'Your phone: you against Sam', phoneB: 'Sam\u2019s phone: Sam against Alex', hint: 'Try it: change the weight or tick a set. An example duel, the names and numbers are made up.', finish: 'Finish duel', finishHint: 'Complete at least one set to finish.', replay: 'Replay', tabA: 'Your phone', tabB: 'Sam\u2019s phone', label: 'Interactive demo of a duel on two phones' } },
+  sr: { you: 'Ti', them: 'On', friend: 'Prijatelj', live: 'Uživo', illustration: 'Ilustracija dvoboja. Imena i brojevi su primeri.', exercisesWon: 'Osvojene vežbe', boardLabel: 'Primer rezultata dvoboja. Ti 3, Prijatelj 2.', getApp: 'Preuzmi', menu: 'Glavni meni', devPill: 'U razvoju', soon: 'Uskoro', free: 'Besplatno', proTag: 'PRO', optional: 'Opciono', demo: { title: 'Ceo trening', duel: 'DVOBOJ', ex1: 'Bench Press', ex1d: 'grudi · pectoralis major', ex2: 'Cable Row', ex2d: 'leđa · latissimus', you: 'Ti', vs: 'VS', exercises: 'vežbe', tied: 'Nerešeno', notYet: 'Još nije gotovo', weight: 'Kilaža (kg)', reps: 'Ponavljanja', rep: 'ponavljanje', done: 'Označi seriju kao završenu', less: 'Manje', more: 'Više', win: 'Pobeđuješ {a}–{b}', lose: '{n} pobeđuje {a}–{b}', draw: 'Nerešeno', dec: ',', phoneA: 'Tvoj telefon: ti protiv Sama', phoneB: 'Samov telefon: Sam protiv Aleksa', hint: 'Probaj: promeni kilažu ili označi seriju. Primer dvoboja, imena i brojevi su izmišljeni.', finish: 'Završi dvoboj', finishHint: 'Završi bar jednu seriju da bi završio.', replay: 'Ponovo', tabA: 'Tvoj telefon', tabB: 'Samov telefon', label: 'Interaktivni demo dvoboja na dva telefona' } },
 };
 const LEGAL = {
   en: { privacy: '/privacy.html', terms: '/terms.html', support: '/support.html', del: '/delete-account.html' },
   sr: { privacy: '/sr/privacy.html', terms: '/sr/terms.html', support: '/sr/support.html', del: '/sr/delete-account.html' },
 };
 const PAGES = { landing: { en: '/', sr: '/sr/' }, gyms: { en: '/gyms/', sr: '/sr/gyms/' } };
-
-// Optional demo videos. Drop the files in assets/video/ and rebuild; with no files nothing about video appears on the page.
-//   hero-loop.mp4 (+ hero-loop.webm): a 6 to 12 second silent loop, shown in the hero phone instead of the screenshot.
-//   hero.mp4 (+ hero.webm): the full demo, opens in a dialog from the Watch the demo button. Optional hero.en.vtt / hero.sr.vtt captions.
-const has = (p) => existsSync(join(root, p));
-const VIDEO = { loop: has('assets/video/hero-loop.mp4'), full: has('assets/video/hero.mp4') };
-const heroBase = (lang) => (has(`assets/video/hero.${lang}.mp4`) ? `hero.${lang}` : 'hero'); // hero.sr.mp4 for the Serbian page when it exists
-const sources = (base) => `${has(`assets/video/${base}.webm`) ? `<source src="/assets/video/${base}.webm" type="video/webm">` : ''}<source src="/assets/video/${base}.mp4" type="video/mp4">`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sec = (copy, page, id) => copy[page].sections.find((s) => s.id === id);
@@ -167,22 +159,13 @@ function demoMarkup(lang) {
   return `<div class="demo" data-demo data-show="A" data-i18n="${data}" role="region" aria-label="${esc(u.label)}"><div class="demo__fallback">${heroVisual(lang)}</div><div class="demo__stage"></div>
 <div class="demo__bar"><div class="demo__tabs" role="group"><button type="button" data-view="A" aria-pressed="true">${esc(u.tabA)}</button><button type="button" data-view="B" aria-pressed="false">${esc(u.tabB)}</button></div><p>${esc(u.hint)}</p><button type="button" class="btn btn--ghost demo__replay" data-replay>${esc(u.replay)}</button></div></div>`;
 }
-function watchButton(lang) {
-  if (!VIDEO.full) return '';
-  return `<a class="btn btn--ghost hero__watch" href="/assets/video/${heroBase(lang)}.mp4" data-video="demo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(UI[lang].watch)}</a>`;
-}
-function videoDialog(lang) {
-  if (!VIDEO.full) return '';
-  const vtt = has(`assets/video/hero.${lang}.vtt`) ? `<track kind="captions" src="/assets/video/hero.${lang}.vtt" srclang="${lang === 'sr' ? 'sr-Latn' : 'en'}" label="${lang === 'sr' ? 'Srpski' : 'English'}" default>` : '';
-  return `<dialog class="vid" id="demo" aria-label="${esc(UI[lang].videoLabel)}"><button class="vid__x" type="button" aria-label="${esc(UI[lang].close)}">&times;</button><video controls playsinline preload="none">${sources(heroBase(lang))}${vtt}</video></dialog>`;
-}
 function hero(lang) {
   const copy = COPY[lang], s = sec(copy, 'landing', 'hero'), u = UI[lang];
   const parts = s.headline.split(/(?<=\.)\s+/);
   const cls = ['', 'you', 'them'];
   return `<section class="hero"><div class="wrap hero__grid"><div class="hero__txt">
 <h1>${parts.map((p, i) => `<span${cls[i] ? ` class="${cls[i]}"` : ''}>${esc(p)}</span>`).join(' ')}</h1>
-<p class="hero__lead">${esc(s.eyebrow.replace(/\.$/, ''))}. ${esc(s.subhead)}</p>${stores(copy, lang).replace('</div>', watchButton(lang) + '</div>')}<p class="muted" style="margin-top:var(--s-4);font-size:.9375rem">${esc(s.proofLine)}</p></div>
+<p class="hero__lead">${esc(s.eyebrow.replace(/\.$/, ''))}. ${esc(s.subhead)}</p>${stores(copy, lang)}<p class="muted" style="margin-top:var(--s-4);font-size:.9375rem">${esc(s.proofLine)}</p></div>
 <div class="stage">${demoMarkup(lang)}</div></div></section>`;
 }
 const tagline = (lang) => `<section class="tagline"><div class="wrap tagline__grid"><p>${esc(sec(COPY[lang], 'landing', 'tagline').headline)}</p><div class="tagline__vis" aria-hidden="false">${images.landing.tagline.map((id) => phone(id, lang, 190)).join('')}</div></div></section>`;
@@ -287,7 +270,6 @@ ${nav(lang, which)}
 <main id="main">
 ${body}
 </main>
-${which === 'landing' ? videoDialog(lang) : ''}
 ${footer(lang)}
 <script src="/js/site.js?v=${JS_V}" defer></script>
 ${`<script src="/js/duel-demo.js?v=${ver('js/duel-demo.js')}" defer></script>`}

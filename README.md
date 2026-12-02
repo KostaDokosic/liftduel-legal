@@ -25,15 +25,6 @@ When the texts change in a way users must agree to again, bump `LEGAL_VERSION` i
 - Images in `assets/` are made from the app screens by `scripts/site-assets.mjs` in the app repo (status bar cropped, personal data checked); `assets/img-index.json` lists their sizes. Only claim in the copy what the app does today; unbuilt features are labelled "In development".
 - Everything in this repo is public: keep private notes out of it.
 
-## Demo video (optional)
-
-The landing page has a slot for a demo video. With no files in `assets/video/` nothing about video is shown. Add files and run `node scripts/build-site.mjs`:
-
-- `assets/video/hero-loop.mp4` (and `hero-loop.webm`): a silent loop of 6 to 12 seconds, vertical like a phone screen (540x1170), under about 1.5 MB. It plays in the hero phone while it is on screen, and never with reduced motion (the screenshot stays as the poster).
-- `assets/video/hero.mp4` (and `hero.webm`): the full demo. A "Watch the demo" button next to the store badges opens it in a dialog with controls and sound. `assets/video/hero.sr.mp4` is used instead on the Serbian page when it exists. Optional captions: `assets/video/hero.en.vtt`, `assets/video/hero.sr.vtt`.
-
-Videos are served from this site, never from a third-party player, so the site keeps its no cookies, no trackers promise.
-
 ## Interactive duel demo (hero)
 
 `js/duel-demo.js` draws a small duel on two phones in the landing page hero (markup comes from `demoMarkup()` in `scripts/build-site.mjs`, styles are the `d-*` and `demo__*` rules in `css/site.css`, texts are `UI.<lang>.demo`). It plays by itself and a tap on a phone takes that side over. It copies the look of the app's duel screen (`src/components/duel-exercise-card.tsx`, `duel-scoreboard.tsx`) and the scoring of `src/lib/duel-scoring.ts` (2% volume band, then Epley 1RM with reps in reserve). The names and numbers are examples. When the duel card or the scoring changes in the app, update the demo to match. Without JavaScript the page shows a static screenshot instead.
