@@ -33,3 +33,7 @@ The landing page has a slot for a demo video. With no files in `assets/video/` n
 - `assets/video/hero.mp4` (and `hero.webm`): the full demo. A "Watch the demo" button next to the store badges opens it in a dialog with controls and sound. `assets/video/hero.sr.mp4` is used instead on the Serbian page when it exists. Optional captions: `assets/video/hero.en.vtt`, `assets/video/hero.sr.vtt`.
 
 Videos are served from this site, never from a third-party player, so the site keeps its no cookies, no trackers promise.
+
+## Interactive duel demo (hero)
+
+`js/duel-demo.js` draws a small duel on two phones in the landing page hero (markup comes from `demoMarkup()` in `scripts/build-site.mjs`, styles are the `d-*` and `demo__*` rules in `css/site.css`, texts are `UI.<lang>.demo`). It plays by itself and a tap on a phone takes that side over. It copies the look of the app's duel screen (`src/components/duel-exercise-card.tsx`, `duel-scoreboard.tsx`) and the scoring of `src/lib/duel-scoring.ts` (2% volume band, then Epley 1RM with reps in reserve). The names and numbers are examples. When the duel card or the scoring changes in the app, update the demo to match. Without JavaScript the page shows a static screenshot instead.

@@ -25,8 +25,8 @@ const APP_STORE = COPY.en.common.stores.appStoreHref;
 
 // Small UI strings that are not marketing copy.
 const UI = {
-  en: { you: 'You', them: 'Them', friend: 'Friend', live: 'Live', illustration: 'Illustration of a duel. Names and numbers are examples.', exercisesWon: 'Exercises won', boardLabel: 'Example duel score. You 3, Friend 2.', getApp: 'Get the app', menu: 'Main', devPill: 'In development', soon: 'Coming soon', free: 'Free', proTag: 'PRO', optional: 'Optional', watch: 'Watch the demo', close: 'Close the video', videoLabel: 'LiftDuels demo video' },
-  sr: { you: 'Ti', them: 'On', friend: 'Prijatelj', live: 'Uživo', illustration: 'Ilustracija dvoboja. Imena i brojevi su primeri.', exercisesWon: 'Osvojene vežbe', boardLabel: 'Primer rezultata dvoboja. Ti 3, Prijatelj 2.', getApp: 'Preuzmi', menu: 'Glavni meni', devPill: 'U razvoju', soon: 'Uskoro', free: 'Besplatno', proTag: 'PRO', optional: 'Opciono', watch: 'Pogledaj video', close: 'Zatvori video', videoLabel: 'LiftDuels video prezentacija' },
+  en: { you: 'You', them: 'Them', friend: 'Friend', live: 'Live', illustration: 'Illustration of a duel. Names and numbers are examples.', exercisesWon: 'Exercises won', boardLabel: 'Example duel score. You 3, Friend 2.', getApp: 'Get the app', menu: 'Main', devPill: 'In development', soon: 'Coming soon', free: 'Free', proTag: 'PRO', optional: 'Optional', watch: 'Watch the demo', close: 'Close the video', videoLabel: 'LiftDuels demo video', demo: { title: 'Full body', duel: 'DUEL', ex1: 'Bench Press', ex1d: 'chest · pectoralis major', ex2: 'Cable Row', ex2d: 'back · latissimus', you: 'You', vs: 'VS', exercises: 'exercises', tied: 'Tied', notYet: 'Not done yet', weight: 'Weight (kg)', reps: 'Reps', rep: 'rep', done: 'Mark the set done', less: 'Less', more: 'More', win: 'You win {a}–{b}', lose: '{n} wins {a}–{b}', draw: 'A draw', dec: '.', phoneA: 'Your phone: you against Sam', phoneB: 'Sam\u2019s phone: Sam against Alex', hint: 'Try it: change the weight or tick a set. An example duel, the names and numbers are made up.', finish: 'Finish duel', finishHint: 'Complete at least one set to finish.', replay: 'Replay', tabA: 'Your phone', tabB: 'Sam\u2019s phone', label: 'Interactive demo of a duel on two phones' } },
+  sr: { you: 'Ti', them: 'On', friend: 'Prijatelj', live: 'Uživo', illustration: 'Ilustracija dvoboja. Imena i brojevi su primeri.', exercisesWon: 'Osvojene vežbe', boardLabel: 'Primer rezultata dvoboja. Ti 3, Prijatelj 2.', getApp: 'Preuzmi', menu: 'Glavni meni', devPill: 'U razvoju', soon: 'Uskoro', free: 'Besplatno', proTag: 'PRO', optional: 'Opciono', watch: 'Pogledaj video', close: 'Zatvori video', videoLabel: 'LiftDuels video prezentacija', demo: { title: 'Ceo trening', duel: 'DVOBOJ', ex1: 'Bench Press', ex1d: 'grudi · pectoralis major', ex2: 'Cable Row', ex2d: 'leđa · latissimus', you: 'Ti', vs: 'VS', exercises: 'vežbe', tied: 'Nerešeno', notYet: 'Još nije gotovo', weight: 'Kilaža (kg)', reps: 'Ponavljanja', rep: 'ponavljanje', done: 'Označi seriju kao završenu', less: 'Manje', more: 'Više', win: 'Pobeđuješ {a}–{b}', lose: '{n} pobeđuje {a}–{b}', draw: 'Nerešeno', dec: ',', phoneA: 'Tvoj telefon: ti protiv Sama', phoneB: 'Samov telefon: Sam protiv Aleksa', hint: 'Probaj: promeni kilažu ili označi seriju. Primer dvoboja, imena i brojevi su izmišljeni.', finish: 'Završi dvoboj', finishHint: 'Završi bar jednu seriju da bi završio.', replay: 'Ponovo', tabA: 'Tvoj telefon', tabB: 'Samov telefon', label: 'Interaktivni demo dvoboja na dva telefona' } },
 };
 const LEGAL = {
   en: { privacy: '/privacy.html', terms: '/terms.html', support: '/support.html', del: '/delete-account.html' },
@@ -166,6 +166,12 @@ function heroVisual(lang) {
     : phone(id, lang, null, { eager: true });
   return `<div class="p3d"><div class="p3d__body" style="--ar:${f.width}/${f.height}">${layers}${screen}</div></div>`;
 }
+function demoMarkup(lang) {
+  const u = UI[lang].demo;
+  const data = esc(JSON.stringify(u));
+  return `<div class="demo" data-demo data-show="A" data-i18n="${data}" role="region" aria-label="${esc(u.label)}"><div class="demo__fallback">${heroVisual(lang)}</div><div class="demo__stage"></div>
+<div class="demo__bar"><div class="demo__tabs" role="group"><button type="button" data-view="A" aria-pressed="true">${esc(u.tabA)}</button><button type="button" data-view="B" aria-pressed="false">${esc(u.tabB)}</button></div><p>${esc(u.hint)}</p><button type="button" class="btn btn--ghost demo__replay" data-replay>${esc(u.replay)}</button></div></div>`;
+}
 function watchButton(lang) {
   if (!VIDEO.full) return '';
   return `<a class="btn btn--ghost hero__watch" href="/assets/video/${heroBase(lang)}.mp4" data-video="demo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(UI[lang].watch)}</a>`;
@@ -182,7 +188,7 @@ function hero(lang) {
   return `<section class="hero"><div class="wrap hero__grid"><div class="hero__txt">
 <h1>${parts.map((p, i) => `<span${cls[i] ? ` class="${cls[i]}"` : ''}>${esc(p)}</span>`).join(' ')}</h1>
 <p class="hero__lead">${esc(s.eyebrow.replace(/\.$/, ''))}. ${esc(s.subhead)}</p>${stores(copy, lang).replace('</div>', watchButton(lang) + '</div>')}<p class="muted" style="margin-top:var(--s-4);font-size:.9375rem">${esc(s.proofLine)}</p></div>
-<div class="stage">${heroVisual(lang)}</div></div></section>`;
+<div class="stage">${demoMarkup(lang)}</div></div></section>`;
 }
 const tagline = (lang) => `<section class="tagline"><div class="wrap tagline__grid"><p>${esc(sec(COPY[lang], 'landing', 'tagline').headline)}</p><div class="tagline__vis" aria-hidden="false">${images.landing.tagline.map((id) => phone(id, lang, 190)).join('')}</div></div></section>`;
 const head2 = (s) => `<div class="sec__head rv"><h2>${esc(s.headline)}</h2>${s.subhead ? `<p>${esc(s.subhead)}</p>` : ''}</div>`;
@@ -289,6 +295,7 @@ ${body}
 ${which === 'landing' ? videoDialog(lang) : ''}
 ${footer(lang)}
 <script src="/js/site.js?v=${JS_V}" defer></script>
+${which === 'landing' ? `<script src="/js/duel-demo.js?v=${ver('js/duel-demo.js')}" defer></script>` : ''}
 </body>
 </html>
 `;
