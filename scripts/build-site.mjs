@@ -191,7 +191,8 @@ function duels(lang) {
 function coach(lang) {
   const s = sec(COPY[lang], 'landing', 'coach');
   const cards = s.cards.map((c, i) => `<article class="rv" style="--i:${i}"><h3>${esc(c.title)}${c.tag ? ` <span class="pill">${esc(c.tag)}</span>` : ''}</h3><p>${esc(c.text)}</p></article>`).join('');
-  return `<section class="sec" id="coach"><div class="wrap">${head2(s)}<div class="more">${cards}</div></div></section>`;
+  const shots = images.landing.coach.map((id) => phone(id, lang, 240)).join('');
+  return `<section class="sec" id="coach"><div class="wrap">${head2(s)}<div class="coach__shots rv">${shots}</div><div class="more">${cards}</div></div></section>`;
 }
 
 function progress(lang) {

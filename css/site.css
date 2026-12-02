@@ -482,3 +482,5 @@ html[lang="sr-Latn"] h1,html[lang="sr-Latn"] h2,html[lang="sr-Latn"] h3{hyphens:
 .contact h2,.band h2{margin:0}
 .contact .sub,.contact .btn,.contact .note,.contact .back,.band p,.band .hero__cta,.band .note{margin:0}
 .contact .back{padding:var(--s-2) var(--s-4)}
+
+.coach__shots{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-6);margin-top:var(--s-8)}
