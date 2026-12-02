@@ -316,7 +316,7 @@ p{text-wrap:pretty}
 .prog p{color:var(--muted)}
 .prog .phone{margin-inline:auto;margin-bottom:calc(var(--s-6) * -1);margin-top:auto;--w:220}
 @media (min-width:760px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.prog{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.prog{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .prog+.more{margin-top:var(--s-5)}
 
 /* ---------- PRO ---------- */
@@ -437,6 +437,33 @@ p{text-wrap:pretty}
   .contact::after{clip-path:polygon(0 62%,100% 55%,100% 100%,0 100%)}
 }
 
+/* ---------- landing: tagline with phones, coach, feature grid ---------- */
+.tagline__grid{display:grid;gap:var(--s-8);grid-template-columns:minmax(0,1fr);align-items:center}
+.tagline__vis{display:flex;justify-content:center;align-items:flex-end;gap:var(--s-4)}
+.tagline__vis .phone{--w:150}
+.tagline__vis .phone:nth-child(2){margin-bottom:var(--s-7)}
+.tagline__vis .phone:nth-child(3){margin-bottom:calc(var(--s-7) * 2)}
+@media (min-width:960px){
+  .tagline{padding-block:clamp(72px,8vw,120px)}
+  .tagline__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tagline__vis .phone{--w:190}
+}
+.coach__grid{display:grid;gap:var(--s-8);grid-template-columns:minmax(0,1fr);align-items:center}
+.coach__list{display:grid;gap:var(--s-4)}
+.coach__list article{background:var(--surface);border-radius:var(--r-2);padding:var(--s-5) var(--s-6)}
+.coach__list h3{font-size:var(--fs-1);line-height:1.1}
+.coach__list p{margin-top:var(--s-2);color:var(--muted)}
+.coach__vis{display:flex;justify-content:center;align-items:flex-end;gap:var(--s-4)}
+.coach__vis .phone{--w:140}
+.coach__vis .phone:nth-child(2){--w:170}
+@media (min-width:960px){
+  .coach__grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s-9)}
+  .coach__vis .phone{--w:170}
+  .coach__vis .phone:nth-child(2){--w:210}
+}
+@media (min-width:1100px){.prog--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prog--3 .phone{--w:240}
+
 /* ---------- print: the gyms deck becomes A4 pages ---------- */
 @media print{
   @page{size:A4;margin:0}
@@ -483,4 +510,3 @@ html[lang="sr-Latn"] h1,html[lang="sr-Latn"] h2,html[lang="sr-Latn"] h3{hyphens:
 .contact .sub,.contact .btn,.contact .note,.contact .back,.band p,.band .hero__cta,.band .note{margin:0}
 .contact .back{padding:var(--s-2) var(--s-4)}
 
-.coach__shots{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-6);margin-top:var(--s-8)}

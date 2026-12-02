@@ -156,7 +156,7 @@ function hero(lang) {
 <span class="stage__tag stage__tag--you" aria-hidden="true">${esc(u.you)}</span><span class="stage__tag stage__tag--them" aria-hidden="true">${esc(u.them)}</span>
 ${phone(images.landing.hero, lang, 300, { eager: true, cls: 'phone--float' })}</div></div></section>`;
 }
-const tagline = (lang) => `<section class="tagline"><div class="wrap"><p>${esc(sec(COPY[lang], 'landing', 'tagline').headline)}</p></div></section>`;
+const tagline = (lang) => `<section class="tagline"><div class="wrap tagline__grid"><p>${esc(sec(COPY[lang], 'landing', 'tagline').headline)}</p><div class="tagline__vis" aria-hidden="false">${images.landing.tagline.map((id) => phone(id, lang, 190)).join('')}</div></div></section>`;
 const head2 = (s) => `<div class="sec__head rv"><h2>${esc(s.headline)}</h2>${s.subhead ? `<p>${esc(s.subhead)}</p>` : ''}</div>`;
 
 function howItWorks(lang) {
@@ -167,15 +167,11 @@ function howItWorks(lang) {
 
 function features(lang) {
   const s = sec(COPY[lang], 'landing', 'features');
-  let rows = '', more = '', n = 0;
-  s.cards.forEach((c, i) => {
+  const cards = s.cards.map((c, i) => {
     const img = images.landing.features[String(i)];
-    if (img) {
-      const flip = n++ % 2 === 1;
-      rows += `<div class="row${flip ? ' row--flip' : ''} rv"><div class="row__txt"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div><div class="row__vis">${phone(img, lang, 300)}</div></div>`;
-    } else more += `<article class="rv"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`;
-  });
-  return `<section class="sec sec--alt" id="features"><div class="wrap">${head2(s)}${rows}<div class="more">${more}</div></div></section>`;
+    return `<article class="rv" style="--i:${i % 3}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${img ? phone(img, lang, 240) : ''}</article>`;
+  }).join('');
+  return `<section class="sec sec--alt" id="features"><div class="wrap">${head2(s)}<div class="prog prog--3">${cards}</div></div></section>`;
 }
 
 function duels(lang) {
@@ -191,8 +187,8 @@ function duels(lang) {
 function coach(lang) {
   const s = sec(COPY[lang], 'landing', 'coach');
   const cards = s.cards.map((c, i) => `<article class="rv" style="--i:${i}"><h3>${esc(c.title)}${c.tag ? ` <span class="pill">${esc(c.tag)}</span>` : ''}</h3><p>${esc(c.text)}</p></article>`).join('');
-  const shots = images.landing.coach.map((id) => phone(id, lang, 240)).join('');
-  return `<section class="sec" id="coach"><div class="wrap">${head2(s)}<div class="coach__shots rv">${shots}</div><div class="more">${cards}</div></div></section>`;
+  const shots = images.landing.coach.map((id) => phone(id, lang, 200)).join('');
+  return `<section class="sec" id="coach"><div class="wrap coach__grid"><div class="coach__txt">${head2(s)}<div class="coach__list">${cards}</div></div><div class="coach__vis rv">${shots}</div></div></section>`;
 }
 
 function progress(lang) {

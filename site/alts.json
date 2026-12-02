@@ -74,5 +74,9 @@
   "units": {
     "en": "Language and units settings with a switch between metric and imperial.",
     "sr": "Podešavanja jezika i jedinica sa prekidačem između metričkog i imperijalnog sistema."
+  },
+  "weight-stats": {
+    "en": "Body weight statistics with the current weight, a trend chart over time and totals.",
+    "sr": "Statistika telesne težine sa trenutnom težinom, grafikonom trenda kroz vreme i zbirom."
   }
 }
